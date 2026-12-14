@@ -72,7 +72,14 @@ const PORT = process.env.PORT || CONFIG.PORT;
 const TZ = CONFIG.TIMEZONE;
 const OWNER_IDS = (CONFIG.OWNER_IDS || []).map(String);
 const SESSION_SECRET =
-  process.env.SESSION_SECRET || CONFIG.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+  process.env.SESSION_SECRET || CONFIG.SESSION_SECRET || (() => {
+    const dir = process.env.DATA_DIR || path.join(__dirname, 'storage');
+    const f = path.join(dir, '.session-secret');
+    try { const s = fs.readFileSync(f, 'utf8').trim(); if (s.length >= 32) return s; } catch (_) {}
+    const s = crypto.randomBytes(32).toString('hex');
+    try { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(f, s, { mode: 0o600 }); } catch (_) {}
+    return s;
+  })();
 const isProd = process.env.NODE_ENV === 'production' || CONFIG.PRODUCTION;
 const DISCORD_API = 'https://discord.com/api/v10';
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'storage');
@@ -569,7 +576,7 @@ const hvCookie = (req) => {
   const m = /(?:^|; )human_ok=([^;]*)/.exec(req.headers.cookie || '');
   if (!m) return false;
   const [ts, sig] = decodeURIComponent(m[1]).split('.');
-  return !!ts && sig === hvSign(ts) && Date.now() - Number(ts) < 7 * 864e5;
+  return !!ts && sig === hvSign(ts) && Date.now() - Number(ts) < 30 * 864e5;
 };
 const HV_BOT_UA = /bot|crawl|spider|discord|google|bing|facebookexternalhit|twitterbot|whatsapp|telegram|slurp|preview/i;
 
@@ -583,16 +590,28 @@ app.get('/verify', (req, res) => {
 <style>
 *{box-sizing:border-box;margin:0}body{min-height:100vh;display:grid;place-items:center;background:#050506;color:#fff;font-family:Cairo,sans-serif}
 .b{width:min(380px,92%);padding:36px 26px;border-radius:26px;background:#0e0e12;border:1px solid #2a2b33;text-align:center;display:grid;gap:14px}
-button{height:56px;border-radius:16px;border:0;background:#fff;color:#000;font:800 1.05rem Cairo,sans-serif;cursor:pointer}
-button:disabled{opacity:.5;cursor:wait}p{color:#a1a5b3}
-</style></head><body><div class="b"><h2>🛡️ التحقق من الهوية</h2><p>اضغط الزر لتأكيد أنك إنسان</p>
-<button id="b" disabled>أنا إنسان</button></div>
+p{color:#a1a5b3}
+.cb{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid #2a2b33;background:#16161b;cursor:pointer;font-weight:800;text-align:start;user-select:none}
+.bx{width:26px;height:26px;border-radius:6px;border:2px solid #6b6f7d;flex:none;display:grid;place-items:center}
+.bx.spin{border-radius:50%;border-color:#fff #fff transparent transparent;animation:s .8s linear infinite}
+.bx.ok{background:#22c55e;border-color:#22c55e}
+.bx.ok::after{content:"✓";color:#000;font-weight:800}
+@keyframes s{to{transform:rotate(360deg)}}
+</style></head><body><div class="b"><h2>🛡️ التحقق من الهوية</h2><p>للمتابعة، أكد أنك لست روبوت</p>
+<label id="b" class="cb"><span class="bx" id="bx"></span><span id="bt">أنا لست روبوت</span></label></div>
 <script>
-var t0=Date.now(),b=document.getElementById('b');
-setTimeout(function(){b.disabled=false},1500);
-b.onclick=function(){b.disabled=true;
-fetch('/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:${JSON.stringify(token)},waited:Date.now()-t0})})
-.then(function(r){if(r.ok)location.href=${JSON.stringify(next)};else location.reload()})};
+var t0=Date.now(),b=document.getElementById('b'),bx=document.getElementById('bx'),bt=document.getElementById('bt'),busy=false;
+b.onclick=function(){
+  if(busy)return; busy=true;
+  bx.className='bx spin'; bt.textContent='جاري التحقق...';
+  setTimeout(function(){
+    fetch('/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:${JSON.stringify(token)},waited:Date.now()-t0})})
+    .then(function(r){
+      if(r.ok){bx.className='bx ok';bt.textContent='تم التحقق';setTimeout(function(){location.href=${JSON.stringify(next)}},500)}
+      else location.reload();
+    }).catch(function(){location.reload()});
+  },1400);
+};
 </script></body></html>`);
 });
 
@@ -601,7 +620,7 @@ app.post('/verify', (req, res) => {
   const [ts, sig] = String(t || '').split('.');
   if (!ts || sig !== hvSign('t' + ts) || Date.now() - Number(ts) > 600000 || !(waited >= 1200)) return res.status(400).end();
   const now = String(Date.now());
-  res.setHeader('Set-Cookie', `human_ok=${encodeURIComponent(now + '.' + hvSign(now))}; Max-Age=${7 * 86400}; Path=/; HttpOnly; SameSite=Lax${isProd ? '; Secure' : ''}`);
+  res.setHeader('Set-Cookie', `human_ok=${encodeURIComponent(now + '.' + hvSign(now))}; Max-Age=${30 * 86400}; Path=/; HttpOnly; SameSite=Lax${isProd ? '; Secure' : ''}`);
   res.json({ ok: true });
 });
 
