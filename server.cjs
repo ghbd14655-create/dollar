@@ -562,6 +562,57 @@ app.use(
 );
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json({ limit: '100mb' }));
+// ===================== التحقق من أنك إنسان =====================
+const HV_SECRET = process.env.VERIFY_SECRET || SESSION_SECRET;
+const hvSign = (v) => crypto.createHmac('sha256', HV_SECRET).update(v).digest('hex');
+const hvCookie = (req) => {
+  const m = /(?:^|; )human_ok=([^;]*)/.exec(req.headers.cookie || '');
+  if (!m) return false;
+  const [ts, sig] = decodeURIComponent(m[1]).split('.');
+  return !!ts && sig === hvSign(ts) && Date.now() - Number(ts) < 7 * 864e5;
+};
+const HV_BOT_UA = /bot|crawl|spider|discord|google|bing|facebookexternalhit|twitterbot|whatsapp|telegram|slurp|preview/i;
+
+app.get('/verify', (req, res) => {
+  const next = typeof req.query.next === 'string' && /^\/(?!\/)/.test(req.query.next) ? req.query.next : '/';
+  const ts = String(Date.now());
+  const token = ts + '.' + hvSign('t' + ts);
+  res.type('html').send(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>التحقق</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;display:grid;place-items:center;background:#050506;color:#fff;font-family:Cairo,sans-serif}
+.b{width:min(380px,92%);padding:36px 26px;border-radius:26px;background:#0e0e12;border:1px solid #2a2b33;text-align:center;display:grid;gap:14px}
+button{height:56px;border-radius:16px;border:0;background:#fff;color:#000;font:800 1.05rem Cairo,sans-serif;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}p{color:#a1a5b3}
+</style></head><body><div class="b"><h2>🛡️ التحقق من الهوية</h2><p>اضغط الزر لتأكيد أنك إنسان</p>
+<button id="b" disabled>أنا إنسان</button></div>
+<script>
+var t0=Date.now(),b=document.getElementById('b');
+setTimeout(function(){b.disabled=false},1500);
+b.onclick=function(){b.disabled=true;
+fetch('/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:${JSON.stringify(token)},waited:Date.now()-t0})})
+.then(function(r){if(r.ok)location.href=${JSON.stringify(next)};else location.reload()})};
+</script></body></html>`);
+});
+
+app.post('/verify', (req, res) => {
+  const { t, waited } = req.body || {};
+  const [ts, sig] = String(t || '').split('.');
+  if (!ts || sig !== hvSign('t' + ts) || Date.now() - Number(ts) > 600000 || !(waited >= 1200)) return res.status(400).end();
+  const now = String(Date.now());
+  res.setHeader('Set-Cookie', `human_ok=${encodeURIComponent(now + '.' + hvSign(now))}; Max-Age=${7 * 86400}; Path=/; HttpOnly; SameSite=Lax${isProd ? '; Secure' : ''}`);
+  res.json({ ok: true });
+});
+
+// الحارس: صفحات الموقع (HTML) فقط
+const HV_PAGES = new Set(['/', '/dashboard', '/games', '/login', '/soon']);
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || !HV_PAGES.has(req.path)) return next();
+  if (hvCookie(req) || req.session.user) return next();
+  if (HV_BOT_UA.test(req.headers['user-agent'] || '')) return next();   // محركات البحث وروابط ديسكورد
+  res.redirect('/verify?next=' + encodeURIComponent(req.originalUrl));
+});
 // احفظ فوراً بعد أي تعديل من الداشبورد
 app.use('/api', (req, res, next) => {
   if (req.method !== 'GET') res.on('finish', () => { if (res.statusCode < 400) save(); });
