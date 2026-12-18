@@ -22521,9 +22521,56 @@ const GAMES_HTML = `<!doctype html>
       if (gm) loadGuild(gm[1]);
       body.classList.remove('gopen');
     }
+    window.addEventListener('hashchange', showView);
+    Promise.all([
+      fetch('/api/me').then(function (r) { if (!r.ok) throw 0; return r.json(); }),
+      fetch('/api/guilds').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+      fetch('/api/games/overview').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    ]).then(function (res) {
+      var me = res[0];
+      var gl = res[1].filter(function (g) { return g.botIn; });
+      var ov = res[2];
+      var av = me.avatar
+        ? 'https://cdn.discordapp.com/avatars/' + me.id + '/' + me.avatar + '.png?size=128'
+        : 'https://cdn.discordapp.com/embed/avatars/0.png';
+
+      $('gname').textContent = me.name;
+      $('gpname').textContent = me.name;
+      $('gpav').src = av;
+      var online = !!(me.bot && me.bot.online);
+      $('gstat').className = 'gdot' + (online ? ' on' : '');
+      $('gstatT').textContent = online ? 'GAMES SYSTEM ONLINE' : 'GAMES SYSTEM OFFLINE';
+
+      rail.textContent = '';
+      var meA = railItem('#/', me.name, img(av), 'me');
+      meA.setAttribute('data-gid', 'me');
+      rail.appendChild(meA);
+      gl.forEach(function (g) {
+        var inner = g.icon
+          ? img('https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.png?size=128')
+          : txt(String(g.name || '?').slice(0, 2));
+        var a = railItem('#/g/' + g.id, g.name, inner, '');
+        a.setAttribute('data-gid', g.id);
+        rail.appendChild(a);
+      });
+
+      menu.textContent = '';
+      menu.appendChild(menuItem('overview', '🏠', 'نظرة عامة', '#/'));
+      menu.appendChild(menuItem('log', '🏆', 'سجل الإنجازات', '#/log'));
+      menu.appendChild(menuItem('support', '🛟', 'الدعم الفني', me.supportUrl, true));
+
+      var cs = $('gcards');
+      cs.textContent = '';
+      cs.appendChild(card('👑', ov.rank ? '#' + nf(ov.rank) : '—', 'ترتيبك العالمي'));
+      cs.appendChild(card('⭐', nf(ov.points), 'نقاط الألعاب'));
+      cs.appendChild(card('📅', nf(ov.today), 'نقاط اليوم'));
+      if (ov.owner) {
+        cs.appendChild(card('👥', nf(ov.owner.users), 'إجمالي الأعضاء (للمالك)'));
+        cs.appendChild(card('🖥️', nf(ov.owner.servers), 'عدد السيرفرات (للمالك)'));
+      }
+
       showView();
     }).catch(function () {});
-  })();
   </script> 
 </body>
 </html>`;
