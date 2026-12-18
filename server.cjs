@@ -85,6 +85,11 @@ const DISCORD_API = 'https://discord.com/api/v10';
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'storage');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 console.log('[storage] DATA_DIR =', DATA_DIR);
+try {
+  const bm = path.join(DATA_DIR, '.boot-marker');
+  console.log('[storage] boot marker:', fs.existsSync(bm) ? 'FOUND (القرص دائم)' : 'NOT FOUND (اول تشغيل او القرص بينمسح!)');
+  fs.writeFileSync(bm, String(Date.now()));
+} catch (e) { console.error('[storage] مو قادر يكتب بـ', DATA_DIR, e.message); }
 
 // ===== روابط الصور (غيّرها هون كل ما تنتهي صلاحيتها) =====
 const BG_URL = 'https://cdn.phototourl.com/member/2026-10-18-d2829827-b34e-4802-a30c-e0765b1e37b1.png';
