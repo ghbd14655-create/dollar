@@ -91,6 +91,7 @@ try {
   fs.writeFileSync(bm, String(Date.now()));
   try { console.log('[check] mounts:', fs.readFileSync('/proc/mounts','utf8').split('\n').filter(l => l.includes(' /data ')).join(' | ') || 'NO MOUNT ON /data'); } catch (e) { console.log('[check] err', e.message); }
 try { console.log('[check] files:', fs.readdirSync(DATA_DIR).join(', ')); } catch (_) {}
+  try { for (const f of fs.readdirSync(DATA_DIR)) { const s = fs.statSync(path.join(DATA_DIR, f)); console.log('[check]', f, s.size, s.mtime.toISOString()); } } catch (_) {}
 } catch (e) { console.error('[storage] مو قادر يكتب بـ', DATA_DIR, e.message); }
 
 // ===== روابط الصور (غيّرها هون كل ما تنتهي صلاحيتها) =====
