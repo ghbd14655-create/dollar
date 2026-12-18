@@ -89,6 +89,8 @@ try {
   const bm = path.join(DATA_DIR, '.boot-marker');
   console.log('[storage] boot marker:', fs.existsSync(bm) ? 'FOUND (القرص دائم)' : 'NOT FOUND (اول تشغيل او القرص بينمسح!)');
   fs.writeFileSync(bm, String(Date.now()));
+  try { console.log('[check] mounts:', fs.readFileSync('/proc/mounts','utf8').split('\n').filter(l => l.includes(' /data ')).join(' | ') || 'NO MOUNT ON /data'); } catch (e) { console.log('[check] err', e.message); }
+try { console.log('[check] files:', fs.readdirSync(DATA_DIR).join(', ')); } catch (_) {}
 } catch (e) { console.error('[storage] مو قادر يكتب بـ', DATA_DIR, e.message); }
 
 // ===== روابط الصور (غيّرها هون كل ما تنتهي صلاحيتها) =====
