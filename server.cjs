@@ -858,7 +858,7 @@ app.get('/google95cc2a1469106e39.html', (req, res) => {
           var v = e.getAttribute(a);
           if (!v || !AR.test(v)) return;
           var d = e._opsT || (e._opsT = {});
-          if (d[a] === v) return;
+          if (d[a] === v || !AR.test(v)) return;
           pend.push({ t: v, set: function (x) { d[a] = x; e.setAttribute(a, x); return true; } });
         });
       });
