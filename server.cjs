@@ -785,7 +785,109 @@ app.get('/dash.js', (req, res) => res.type('application/javascript').send('(' + 
 const SITE_URL = (() => { try { return new URL(REDIRECT_URI).origin; } catch (_) { return ''; } })();
 app.get('/google95cc2a1469106e39.html', (req, res) => {
   res.type('text/html').send('google-site-verification: google95cc2a1469106e39.html');
-});
+});function opsUi() {
+  var LANGS = [['ar','العربية'],['en','English'],['fr','Français'],['es','Español'],['de','Deutsch'],['tr','Türkçe'],['ru','Русский'],['fa','فارسی'],['ur','اردو'],['hi','हिन्दी'],['it','Italiano'],['pt','Português'],['zh-CN','中文'],['ja','日本語'],['ko','한국어'],['id','Indonesia']];
+  var RTL = { ar: 1, fa: 1, ur: 1, he: 1 };
+  var THEMES = [
+    ['red', '#ef4444', '#7f1d1d', '#fff', 'أحمر + أسود'],
+    ['blue', '#3b82f6', '#1e3a8a', '#fff', 'أزرق + أسود'],
+    ['green', '#22c55e', '#14532d', '#000', 'أخضر + أسود'],
+    ['purple', '#a855f7', '#4c1d95', '#fff', 'بنفسجي + أسود'],
+    ['gold', '#fbbf24', '#92400e', '#000', 'ذهبي + أسود']
+  ];
+  var root = document.documentElement;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // ---------- الألوان ----------
+  function applyTheme(n) {
+    var t = THEMES.filter(function (x) { return x[0] === n; })[0], s = root.style;
+    if (!t) {
+      root.removeAttribute('data-ops');
+      ['--accent', '--accent-2', '--w1', '--w2', '--ink'].forEach(function (p) { s.removeProperty(p); });
+      return;
+    }
+    root.setAttribute('data-ops', n);
+    s.setProperty('--accent', t[1]); s.setProperty('--accent-2', t[2]);
+    s.setProperty('--w1', t[1]); s.setProperty('--w2', t[2]); s.setProperty('--ink', t[3]);
+  }
+
+  // ---------- الموجات المتحركة ----------
+  var wave = document.createElement('div');
+  wave.id = 'opsWave';
+  var P = 'M0,160 C240,80 480,240 720,160 C960,80 1200,240 1440,160 C1680,80 1920,240 2160,160 C2400,80 2640,240 2880,160 L2880,320 L0,320 Z';
+  wave.innerHTML = '<svg class="w1" viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="' + P + '" fill="currentColor"/></svg>' +
+    '<svg class="w2" viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="' + P + '" fill="currentColor"/></svg>' +
+    '<svg class="w3" viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="' + P + '" fill="currentColor"/></svg>';
+  document.body.appendChild(wave);
+
+  // ---------- اللغة (Google Translate مخفي) ----------
+  var lang = get('opsLang') || 'ar';
+  function setLang(c) {
+    put('opsLang', c);
+    var past = 'expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+    document.cookie = 'googtrans=;' + past;
+    document.cookie = 'googtrans=;' + past + ';domain=' + location.hostname;
+    if (c !== 'ar') document.cookie = 'googtrans=/ar/' + c + ';path=/';
+    location.reload();
+  }
+  root.dir = RTL[lang] ? 'rtl' : 'ltr';
+  if (lang !== 'ar') {
+    document.cookie = 'googtrans=/ar/' + lang + ';path=/';
+    var gt = document.createElement('div');
+    gt.id = 'google_translate_element';
+    document.body.appendChild(gt);
+    window.googleTranslateElementInit = function () {
+      new google.translate.TranslateElement({ pageLanguage: 'ar', autoDisplay: false }, 'google_translate_element');
+    };
+    var sc = document.createElement('script');
+    sc.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    document.head.appendChild(sc);
+  }
+
+  // ---------- الواجهة ----------
+  function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var box = h('div', 'ops-ui notranslate');
+  box.setAttribute('translate', 'no');
+
+  var cur = LANGS.filter(function (l) { return l[0] === lang; })[0] || LANGS[0];
+  var lw = h('div', 'ops-lang');
+  var lb = h('button', 'ops-lbtn', '🌐 ' + cur[1] + ' ▾');
+  lb.type = 'button';
+  var menu = h('div', 'ops-lmenu');
+  LANGS.forEach(function (l) {
+    var b = h('button', 'ops-lopt' + (l[0] === lang ? ' on' : ''), l[1]);
+    b.type = 'button';
+    b.addEventListener('click', function () { if (l[0] !== lang) setLang(l[0]); else lw.classList.remove('open'); });
+    menu.appendChild(b);
+  });
+  lw.appendChild(lb); lw.appendChild(menu);
+  lb.addEventListener('click', function (e) { e.stopPropagation(); lw.classList.toggle('open'); });
+  document.addEventListener('click', function () { lw.classList.remove('open'); });
+
+  var cw = h('div', 'ops-colors');
+  THEMES.forEach(function (t) {
+    var b = h('button', 'ops-dot');
+    b.type = 'button'; b.title = t[4]; b.setAttribute('aria-label', t[4]);
+    b.style.background = 'linear-gradient(135deg,' + t[1] + ' 50%,#000 50%)';
+    b.addEventListener('click', function () { put('opsTheme', t[0]); applyTheme(t[0]); mark(); });
+    b.dataset.n = t[0];
+    cw.appendChild(b);
+  });
+  var rs = h('button', 'ops-dot ops-reset', '↺');
+  rs.type = 'button'; rs.title = 'الأبيض والأسود الأصلي';
+  rs.addEventListener('click', function () { put('opsTheme', ''); applyTheme(''); mark(); });
+  cw.appendChild(rs);
+  function mark() {
+    var c = get('opsTheme') || '';
+    [].forEach.call(cw.children, function (b) { b.classList.toggle('on', b.dataset.n === c); });
+  }
+  box.appendChild(lw); box.appendChild(cw);
+  document.body.appendChild(box);
+  applyTheme(get('opsTheme') || '');
+  mark();
+}
+app.get('/ops-ui.js', (req, res) => res.type('application/javascript').send('(' + opsUi.toString() + ')();'));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(
 `User-agent: *
@@ -22024,6 +22126,48 @@ body.has-savebar .dmain { padding-bottom: 150px; }
   box-shadow: 0 0 26px rgba(139,124,255,.45);
 }
 .hbtn.game:hover { box-shadow: 0 0 38px rgba(139,124,255,.75); }
+/* ===== اللغة + الألوان + الموجات ===== */
+.ops-ui { position: fixed; top: 86px; inset-inline-start: 14px; z-index: 25; display: flex; align-items: center; gap: 10px; }
+.ops-lang { position: relative; }
+.ops-lbtn { height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid rgba(255,255,255,.3); background: rgba(8,8,10,.75); backdrop-filter: blur(8px); color: #fff; font: 800 .8rem Cairo, sans-serif; cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s; }
+.ops-lbtn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 0 16px var(--glow, rgba(255,255,255,.3)); }
+.ops-lmenu { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; width: 160px; max-height: 280px; overflow-y: auto; padding: 6px; display: grid; gap: 2px; background: rgba(14,14,18,.97); border: 1px solid #2a2b33; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.7); opacity: 0; transform: translateY(-10px) scale(.95); pointer-events: none; visibility: hidden; transition: opacity .2s, transform .25s cubic-bezier(.2,.9,.25,1.1), visibility .25s; scrollbar-width: thin; }
+.ops-lang.open .ops-lmenu { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+.ops-lopt { background: none; border: 0; color: #c9ccd6; font: 700 .85rem Cairo, sans-serif; padding: 9px 12px; border-radius: 9px; cursor: pointer; text-align: start; }
+.ops-lopt:hover { background: #1a1b21; color: #fff; }
+.ops-lopt.on { background: var(--accent); color: var(--ink, #000); }
+.ops-colors { display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 19px; background: rgba(8,8,10,.75); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); }
+.ops-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; color: #fff; font-size: .8rem; line-height: 1; transition: transform .2s; }
+.ops-dot:hover { transform: scale(1.25) rotate(15deg); }
+.ops-dot.on { border-color: #fff; transform: scale(1.15); }
+.ops-reset { background: #17181d; border-color: #3a3b45; }
+
+#opsWave { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .8s ease; }
+html[data-ops] #opsWave { opacity: 1; }
+#opsWave::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(circle at 25% 20%, var(--w1) 0%, transparent 38%), radial-gradient(circle at 80% 70%, var(--w2) 0%, transparent 42%); opacity: .35; animation: opsglow 12s ease-in-out infinite alternate; }
+#opsWave svg { position: absolute; left: 0; bottom: 0; width: 200%; }
+#opsWave .w1 { height: 55%; color: var(--w1); opacity: .22; animation: opswave 16s linear infinite; }
+#opsWave .w2 { height: 45%; color: var(--w2); opacity: .45; animation: opswave 11s linear infinite reverse; }
+#opsWave .w3 { height: 32%; color: var(--w1); opacity: .16; animation: opswave 7s linear infinite; }
+@keyframes opswave { to { transform: translateX(-50%); } }
+@keyframes opsglow { from { transform: translate(-4%, -3%) scale(1); } to { transform: translate(4%, 3%) scale(1.15); } }
+
+html[data-ops] .hbtn.solid, html[data-ops] .ptab.on, html[data-ops] .bigtab.on, html[data-ops] .mtab.on, html[data-ops] .cm-btn.ok, html[data-ops] .rmrow.on, html[data-ops] .gsec.open > .gitem, html[data-ops] .ribbon { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+html[data-ops] .hbtn.entered { background: linear-gradient(90deg, var(--accent) 50%, #000 50%); }
+html[data-ops] .btn.primary { color: var(--ink); }
+html[data-ops] .mitem .badge { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+html[data-ops] .brand-logo:hover { box-shadow: 0 0 22px var(--accent); border-color: var(--accent); }
+html[data-ops] ::selection { background: var(--accent); color: var(--ink); }
+html[data-ops] .switch.on { background: color-mix(in srgb, var(--accent) 35%, #0c0c10); border-color: var(--accent); }
+html[data-ops] .switch.on i { background: var(--accent); }
+
+/* إخفاء واجهة جوجل */
+iframe.skiptranslate, .goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+#google_translate_element { display: none; }
+@media (max-width: 520px) { .ops-ui { top: 78px; inset-inline-start: 8px; gap: 6px; } .ops-lbtn { padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { #opsWave *, #opsWave::before { animation: none !important; } }
 `;
 
 
@@ -22119,6 +22263,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 })();
 </script>
   <script src="/app.js"></script>
+    <script src="/ops-ui.js"></script>
 </body>
 </html>`;
 // روابط صور نظام الألعاب (بدّلهم بالروابط المباشرة)
@@ -22632,6 +22777,7 @@ const DASH_HTML = `<!doctype html>
   </script>
   <script src="/app.js"></script>
   <script src="/dash.js"></script>
+    <script src="/ops-ui.js"></script>
     <script>
   (function () {
     var b = document.getElementById('gamesBtn');
