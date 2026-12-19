@@ -839,13 +839,14 @@ app.get('/google95cc2a1469106e39.html', (req, res) => {
     try { tcache = JSON.parse(localStorage.getItem('opsTr_' + lang) || '{}'); } catch (e) {}
     var AR = /[\u0600-\u06FF]/, ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
     var done = new WeakMap(), pend = [], timer = null, busy = false, missed = false, titleDone = false;
-    var skip = function (e) { return e && e.closest && e.closest('.notranslate,[translate="no"],[contenteditable="true"],script,style,textarea,pre,code'); };
-
+    var skip = function (e) { return e && e.closest && e.closest('.notranslate,[translate="no"],script,style,textarea'); };
+    var m0 = function (s) { return s.trim().length > 0; };
     var collect = function () {
       var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
       while ((n = w.nextNode())) {
         var v = n.data;
         if (!AR.test(v) || done.get(n) === v || skip(n.parentElement)) continue;
+                if (!m0(v)) continue;
         var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(v);
         pend.push({ t: m[2], set: (function (node, orig, a, b) {
           return function (x) { if (node.data !== orig) return true; var s = a + x + b; done.set(node, s); node.data = s; return true; };
@@ -886,7 +887,7 @@ app.get('/google95cc2a1469106e39.html', (req, res) => {
       });
     };
 
-    var schedule = function () { clearTimeout(timer); timer = setTimeout(run, 150); };
+    var schedule = function () { clearTimeout(timer); timer = setTimeout(run, 60); };
     var run = function () {
       if (busy) return schedule();
       busy = true; collect();
@@ -12087,18 +12088,7 @@ function clientMain() {
     }
   }
 
-  function applyLang(lang) {
-    if (!I18N[lang]) lang = "ar";
-    const t = I18N[lang];
-    root.lang = lang;
-    root.dir = lang === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      el.textContent = t[el.dataset.i18n] ?? el.textContent;
-    });
-    const sel = $("#lang");
-    if (sel) sel.value = lang;
-    store("lang", lang);
-  }
+  function applyLang() { /* اللغة صارت تُدار من ops-ui.js فقط */ }
 
   function applyTheme(name, persist) {
     if (!["blue", "pink", "red", "gold", "discord"].includes(name)) name = "blue";
@@ -12163,7 +12153,7 @@ function clientMain() {
   }
 
   applyTheme(store("theme") || "blue");
-  applyLang(store("lang") || "ar");
+
   makeBubbles();
   setupControls();
   if (document.body.dataset.page === "landing") initLanding();
@@ -22267,6 +22257,14 @@ html[data-ops] .savebar { border-color: color-mix(in srgb, var(--accent) 55%, tr
 html[data-ops] .sico, html[data-ops] .hbox.gold { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 html[data-ops] .dot.on { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 html[data-ops] * { scrollbar-color: color-mix(in srgb, var(--accent) 45%, #111) transparent; }
+html[dir="ltr"] .hero-title { text-align: left; }
+html[dir="ltr"] .hero-desc { border-inline-start: 3px solid #fff; }
+html[dir="ltr"] .menu .mitem.active::before { inset-inline-start: -12px; }
+html[dir="ltr"] .drawer { transform: translateX(-100%); }
+html[dir="ltr"] body.open .drawer { transform: none; }
+html[dir="ltr"] .ops-ui { inset-inline-start: 14px; }
+html[dir="ltr"] .msubitem:hover { transform: none; }
+html[dir="ltr"] .rmrow:hover { transform: translateX(3px); }
 `;
 
 
@@ -22289,6 +22287,9 @@ const INDEX_HTML = `<!doctype html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <script>
+try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;document.documentElement.dir=({ar:1,fa:1,ur:1,he:1})[l]?'rtl':'ltr';}catch(e){}
+</script>
 </head>
 
 <body data-page="landing">
