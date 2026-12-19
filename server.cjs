@@ -834,69 +834,23 @@ app.get('/google95cc2a1469106e39.html', (req, res) => {
   }
   root.dir = RTL[lang] ? 'rtl' : 'ltr';
   root.lang = lang;
-  if (lang !== 'ar') {
-    var tcache = {};
-    try { tcache = JSON.parse(localStorage.getItem('opsTr_' + lang) || '{}'); } catch (e) {}
-    var AR = /[\u0600-\u06FF]/, ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
-    var done = new WeakMap(), pend = [], timer = null, busy = false, missed = false, titleDone = false;
-    var skip = function (e) { return e && e.closest && e.closest('.notranslate,[translate="no"],script,style,textarea'); };
-    var m0 = function (s) { return s.trim().length > 0; };
-    var collect = function () {
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
-      while ((n = w.nextNode())) {
-        var v = n.data;
-        if (!AR.test(v) || done.get(n) === v || skip(n.parentElement)) continue;
-                if (!m0(v)) continue;
-        var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(v);
-        pend.push({ t: m[2], set: (function (node, orig, a, b) {
-          return function (x) { if (node.data !== orig) return true; var s = a + x + b; done.set(node, s); node.data = s; return true; };
-        })(n, v, m[1], m[3]) });
-      }
-      document.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(function (e) {
-        if (skip(e)) return;
-        ATTRS.forEach(function (a) {
-          var v = e.getAttribute(a);
-          if (!v || !AR.test(v)) return;
-          var d = e._opsT || (e._opsT = {});
-          if (d[a] === v || !AR.test(v)) return;
-          pend.push({ t: v, set: function (x) { d[a] = x; e.setAttribute(a, x); return true; } });
-        });
-      });
-      if (!titleDone && AR.test(document.title)) {
-        titleDone = true;
-        pend.push({ t: document.title, set: function (x) { document.title = x; return true; } });
-      }
+    if (lang !== 'ar') {
+    var gd = document.createElement('div');
+    gd.id = 'google_translate_element';
+    gd.style.display = 'none';
+    document.body.appendChild(gd);
+    window.googleTranslateElementInit = function () {
+      new google.translate.TranslateElement({
+        pageLanguage: 'ar',
+        includedLanguages: LANGS.map(function (l) { return l[0]; }).join(','),
+        autoDisplay: false
+      }, 'google_translate_element');
     };
-
-    var flush = function () {
-      var items = pend; pend = [];
-      var need = [];
-      items.forEach(function (it) { if (tcache[it.t] === undefined && need.indexOf(it.t) < 0) need.push(it.t); });
-      var chunks = [];
-      for (var i = 0; i < need.length; i += 40) chunks.push(need.slice(i, i + 40));
-      return chunks.reduce(function (p, ch) {
-        return p.then(function () {
-          return fetch('/api/tr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: lang, texts: ch }) })
-            .then(function (r) { return r.json(); })
-            .then(function (j) { ch.forEach(function (t, k) { if (j.out && j.out[k]) tcache[t] = j.out[k]; }); })
-            .catch(function () {});
-        });
-      }, Promise.resolve()).then(function () {
-        items.forEach(function (it) { if (tcache[it.t] !== undefined) it.set(tcache[it.t]); else missed = true; });
-        try { var s = JSON.stringify(tcache); if (s.length > 2e6) tcache = {}; else localStorage.setItem('opsTr_' + lang, s); } catch (e) {}
-      });
-    };
-
-    var schedule = function () { clearTimeout(timer); timer = setTimeout(run, 60); };
-    var run = function () {
-      if (busy) return schedule();
-      busy = true; collect();
-      flush().then(function () { busy = false; if (missed) { missed = false; setTimeout(schedule, 4000); } });
-    };
-    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
-    schedule();
+    var gs = document.createElement('script');
+    gs.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    gs.async = true;
+    document.head.appendChild(gs);
   }
-
   // ---------- الواجهة ----------
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var box = h('div', 'ops-ui notranslate');
