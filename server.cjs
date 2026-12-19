@@ -22033,6 +22033,7 @@ const INDEX_HTML = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OPS COIN</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9141340568969779" crossorigin="anonymous"></script>
     <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#050506">
   <meta name="mobile-web-app-capable" content="yes">
@@ -22571,7 +22572,7 @@ const GAMES_HTML = `<!doctype html>
 
       showView();
     }).catch(function () {});
-  </script> 
+  </script> ِ}
 </body>
 </html>`;
 const DASH_HTML = `<!doctype html>
@@ -22580,6 +22581,7 @@ const DASH_HTML = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>OPS System — بوت ديسكورد عربي للحماية والتذاكر والإدارة</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9141340568969779" crossorigin="anonymous"></script>
   <meta name="description" content="OPS System بوت ديسكورد متكامل مع لوحة تحكم: حماية ذكية ضد التخريب، أوامر إدارية، تذاكر، لوق، ترحيب بالصور، مستويات، واقتصاد OPS Coin.">
     <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#050506">
