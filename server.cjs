@@ -1014,7 +1014,7 @@ app.get('/auth/discord/callback', async (req, res) => {
       req.session.accessToken = token.access_token;
       req.session.refreshToken = token.refresh_token;
       req.session.tokenExp = Date.now() + (token.expires_in || 604800) * 1000 - 60000;
-      req.session.save(() => res.redirect('/'));
+      req.session.save(() => res.redirect('/dashboard'));
     });
   } catch (err) {
     console.error('OAuth callback error:', err.message);
@@ -22278,12 +22278,34 @@ html[dir="ltr"] .rmrow:hover { transform: translateX(3px); }
 .tc.in h3 { opacity: 1; transition-delay: .4s; }
 .tc.in p { opacity: 1; transition-delay: .55s; }
 @media (hover: none) { .tc:hover .tc-in::after { animation: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .mq-track { animation: none; }
-    .ex-head .tagpill, .ex-head h2, .ex-head p, .tc .e, .tc h3, .tc p { opacity: 1; transform: none; transition: none; }
-  .rv { opacity: 1; transform: none; filter: none; transition: none; }
-  .tc.in { transform: none !important; }
-}
+/* أيقونات */
+.ic{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc .e{color:#fff}
+.tc .e .ic{width:52%;height:52%}
+
+/* الشريطين المائلين */
+.bands{position:relative;z-index:2;height:240px;overflow:hidden;margin:20px 0}
+.band{position:absolute;left:-10%;width:120%;top:50%;overflow:hidden;direction:ltr;padding:18px 0;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.band.b1{background:#b01212;color:#fff;transform:translateY(-50%) rotate(-3deg);z-index:2}
+.band.b2{background:#fff;color:#000;transform:translateY(-50%) rotate(3deg);z-index:1}
+.band-track{display:flex;width:max-content;animation:bandmove 30s linear infinite}
+.band.b2 .band-track{animation-direction:reverse;animation-duration:36s}
+.band-track .grp{display:flex;align-items:center;flex:none}
+.band-track .it{display:flex;align-items:center;gap:30px;padding-inline-end:30px;font:800 1.25rem Cairo,sans-serif;letter-spacing:3px;white-space:nowrap}
+.band-track .sp{display:inline-flex;align-items:flex-end;gap:3px;height:22px}
+.band-track .sp b{display:block;width:4px;background:currentColor;border-radius:1px}
+.band-track .sp b:nth-child(1){height:100%}
+.band-track .sp b:nth-child(2){height:65%}
+.band-track .sp b:nth-child(3){height:40%}
+@keyframes bandmove{to{transform:translateX(-50%)}}
+
+/* زر الدخول */
+.cta{position:relative;z-index:2;width:min(900px,100% - 32px);margin:0 auto 120px;padding:56px 24px;text-align:center;display:grid;gap:18px;justify-items:center;border-radius:32px;background:linear-gradient(145deg,rgba(22,22,28,.88),rgba(8,8,10,.88));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.cta h2{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800}
+.cta p{color:#a1a5b3;line-height:2;max-width:520px}
+.dcbtn{display:inline-flex;align-items:center;gap:12px;height:66px;padding:0 44px;border-radius:33px;background:#5865f2;color:#fff;font:800 1.1rem Cairo,sans-serif;text-decoration:none;box-shadow:0 0 30px rgba(88,101,242,.5);transition:transform .18s,box-shadow .18s}
+.dcbtn:hover{transform:translateY(-3px);box-shadow:0 0 44px rgba(88,101,242,.8)}
+.dcbtn .ic{width:24px;height:24px}
 `;
 
 
@@ -22312,6 +22334,28 @@ try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;
 </head>
 
 <body data-page="landing">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v10"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.7 2.5 1.8c0 2.4-5 1.2-5 3.7 0 1.1 1 1.8 2.5 1.8s2.5-.6 2.5-1.6"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M19 6v6M16 9h6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4C11 4 6 9 6 17v1M6 18l-3 3M6 17h6c5-2 8-7 8-13M9 13h8"/></symbol>
+  <symbol id="i-staff" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6 1.6 0 3 .4 4.1 1.1"/><circle cx="18" cy="17" r="2"/><path d="M18 13.5v1M18 19.5v1M21 17h-1M16 17h-1"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2.5 19h19M3.5 7l4.5 5L12 5l4 7 4.5-5-2 10.5h-13z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7M15 10c3.3 0 6 1.3 6 3v4c0 1.7-2.7 3-6 3-1.8 0-3.4-.4-4.5-1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+</svg>
   <header class="topbar">
     <div class="brand">
       <span class="brand-text">𝗢𝗣𝗦 𝗦𝗬𝗦𝗧𝗘𝗠</span>
@@ -22333,13 +22377,20 @@ try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;
     </div>
   </section>
 
-  <div class="mq rv">
-    <div class="mq-track"><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span></div>
+    <div class="bands">
+    <div class="band b1" data-t="حيث تلتقي السرعة مع الذكاء"><div class="band-track"></div></div>
+    <div class="band b2" data-t="WHERE SPEED MEETS INTELLIGENCE"><div class="band-track"></div></div>
   </div>
-  <div class="mq rev rv" data-d="1">
-    <div class="mq-track"><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span></div>
-  </div>
-
+<script>
+(function () {
+  document.querySelectorAll('.band').forEach(function (b) {
+    var t = b.getAttribute('data-t'), g = '<div class="grp">';
+    for (var i = 0; i < 8; i++) g += '<span class="it"><span>' + t + '</span><span class="sp"><b></b><b></b><b></b></span></span>';
+    g += '</div>';
+    b.querySelector('.band-track').innerHTML = g + g;
+  });
+})();
+</script>
   <section id="explore" class="ex">
     <div class="ex-head rv">
       <span class="tagpill">EXPLORE THE SYSTEM ✦</span>
@@ -22413,22 +22464,27 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
   <script>
   (function () {
     var cards = document.querySelectorAll('.rv');
-    var lastY = window.scrollY, goingDown = true;
-    window.addEventListener('scroll', function () {
-      goingDown = window.scrollY >= lastY;
-      lastY = window.scrollY;
-    }, { passive: true });
+    v    var q = [], busy = false;
+    function pump() {
+      if (busy) return;
+      busy = true;
+      (function next() {
+        var el = q.shift();
+        if (!el) { busy = false; return; }
+        el.classList.add('in');
+        setTimeout(next, 180);
+      })();
+    }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-          } else if (e.boundingClientRect.top > 0) {
-            // طلع لفوق وانخفت البطاقة تحت: ترجع مخفية عشان تنعاد الحركة لما ينزل من جديد
-            e.target.classList.remove('in');
-          }
-        });
-      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+        es.filter(function (e) { return e.isIntersecting; })
+          .sort(function (a, b) {
+            return a.boundingClientRect.top - b.boundingClientRect.top ||
+                   b.boundingClientRect.right - a.boundingClientRect.right;
+          })
+          .forEach(function (e) { io.unobserve(e.target); q.push(e.target); });
+        pump();
+      }, { threshold: 0.25, rootMargin: '0px 0px -90px 0px' });
       cards.forEach(function (c) { io.observe(c); });
     } else cards.forEach(function (c) { c.classList.add('in'); });
 
@@ -22664,6 +22720,19 @@ const GAMES_HTML = `<!doctype html>
       <p>هذه الصفحة قيد التجهيز 🚧، رح يظهر هون كل تاريخ نشاطك وإنجازاتك بالألعاب.</p>
     </section>
   </main>
+    <section class="cta rv">
+    <h2>جاهز تبدأ؟</h2>
+    <p>سجّل دخول بحساب ديسكورد، وإذا البوت موجود بسيرفر أنت مالكه أو أدمن فيه، بتنفتح لك لوحة التحكم مباشرة.</p>
+    <a class="dcbtn" id="dcBtn" href="/login"><svg class="ic"><use href="#i-user"/></svg><span id="dcT">تسجيل الدخول بواسطة ديسكورد</span></a>
+  </section>
+  <script>
+  fetch('/api/config').then(function (r) { return r.json(); }).then(function (c) {
+    if (c.loggedIn) {
+      document.getElementById('dcBtn').href = '/dashboard';
+      document.getElementById('dcT').textContent = 'فتح لوحة التحكم';
+    }
+  }).catch(function () {});
+  </script>
     <script>
   (function () {
     var body = document.body;
