@@ -21643,56 +21643,6 @@ body::after {
 .xcard { border: 1px solid #2a2a2e; border-radius: 22px; padding: 26px; }
 .xcard h3 { margin-bottom: 8px; }
 .xcard p { color: #a1a1aa; line-height: 1.9; }
-/* ===== استكشاف: نسخة احترافية ===== */
-.explore { display: block !important; max-width: 1200px; margin: 0 auto; padding: 90px clamp(16px, 5vw, 60px) 120px; }
-.xhead { text-align: center; display: grid; gap: 14px; justify-items: center; margin-bottom: 56px; }
-.xtag { padding: 8px 20px; border-radius: 20px; border: 1px solid #3a3a42; background: rgba(0,0,0,.6); font-weight: 800; font-size: .8rem; letter-spacing: 2px; direction: ltr; }
-.xhead h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.4; }
-.xhead h2 em { font-style: normal; background: linear-gradient(90deg, #fff, #71717a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.xhead p { color: #a1a1aa; max-width: 560px; line-height: 2; }
-
-.xhero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px; }
-.xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
-
-.xcard {
-  position: relative; overflow: hidden; display: grid; gap: 10px; align-content: start;
-  padding: 26px; border-radius: 24px; background: rgba(10,10,13,.78); backdrop-filter: blur(8px);
-  border: 1px solid #25262d; cursor: pointer; transform-style: preserve-3d; will-change: transform;
-  transition: transform .35s cubic-bezier(.2,.9,.3,1.1), border-color .3s, box-shadow .3s;
-  -webkit-tap-highlight-color: transparent; user-select: none;
-}
-.xcard.big { padding: 34px; min-height: 270px; }
-.xcard.big h3 { font-size: 1.55rem; }
-.xcard::before { /* لمعة تتبع الماوس */
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), transparent 60%);
-}
-.xcard::after { /* الرقم الكبير بالخلفية */
-  content: attr(data-n); position: absolute; bottom: -18px; inset-inline-end: 12px;
-  font: 800 6rem/1 Cairo, sans-serif; color: rgba(255,255,255,.045); pointer-events: none; direction: ltr;
-}
-.xcard:hover { border-color: rgba(255,255,255,.45); box-shadow: 0 22px 50px rgba(0,0,0,.6); }
-.xcard:hover::before { opacity: 1; }
-.xic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 1.7rem; background: #17181b; border: 1px solid #2a2b33; transition: transform .35s; }
-.xcard:hover .xic { transform: translateZ(40px) scale(1.12) rotate(-6deg); }
-.xcard h3, .xcard p, .xtags { position: relative; z-index: 1; }
-.xtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.xtags i { font-style: normal; font-size: .75rem; font-weight: 800; padding: 4px 12px; border-radius: 10px; background: #17181d; border: 1px solid #2a2b33; color: #c9ccd6; }
-
-/* تأثير الكبسة: انحناء واضح */
-.xcard.press { transition: transform .12s ease; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.94) !important; }
-
-/* ظهور تدريجي مع السكرول */
-.rv { opacity: 0; transform: translateY(48px) scale(.96); filter: blur(6px);
-  transition: opacity .8s ease, transform .9s cubic-bezier(.2,.9,.3,1), filter .8s ease; transition-delay: var(--d, 0s); }
-.rv.in { opacity: 1; transform: none; filter: none; }
-
-.xcta { margin-top: 70px; text-align: center; display: grid; gap: 14px; justify-items: center; padding: 50px 20px; border-radius: 30px; border: 1px solid #2a2b33; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.1), rgba(8,8,10,.8) 70%); }
-.xcta h3 { font-size: 2rem; }
-.xcta p { color: #a1a1aa; }
-
-@media (hover: none) { .xcard:hover { box-shadow: none; } }
-@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; transition: none; } .xcard { transition: none; } }
 .setgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .setcard { display: grid; gap: 16px; padding: 20px; border-radius: 20px; background: rgba(8,8,10,.72); border: 1px solid #1b1c23; color: #fff; font: inherit; cursor: pointer; text-align: start; }
 .setcard:hover:not(:disabled) { border-color: #fff; }
@@ -22269,6 +22219,63 @@ html[dir="ltr"] body.open .drawer { transform: none; }
 html[dir="ltr"] .ops-ui { inset-inline-start: 14px; }
 html[dir="ltr"] .msubitem:hover { transform: none; }
 html[dir="ltr"] .rmrow:hover { transform: translateX(3px); }
+/* ===== صفحة الاستكشاف (Explore) ===== */
+.xp { position: relative; z-index: 2; padding: 90px clamp(16px, 5vw, 80px) 70px; display: grid; gap: 38px; max-width: 1240px; margin: 0 auto; }
+.xp-head { text-align: center; display: grid; gap: 14px; justify-items: center; }
+.xp-tag { direction: ltr; padding: 8px 20px; border-radius: 20px; border: 1px solid #3a3a42; background: rgba(0,0,0,.6); font-weight: 800; font-size: .8rem; letter-spacing: 2px; color: #d4d4d8; }
+.xp-head h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.4; }
+.xp-head h2 em { font-style: normal; background: linear-gradient(90deg, #fff, #71717a, #fff); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: xpshine 4s linear infinite; }
+.xp-head p { color: #a1a1aa; max-width: 620px; line-height: 2; }
+@keyframes xpshine { to { background-position: -200% 0; } }
+
+/* الظهور التدريجي عند النزول */
+.rv { opacity: 0; transform: translateY(50px) scale(.96); filter: blur(6px); transition: opacity .8s ease var(--d, 0ms), transform .8s cubic-bezier(.2,.9,.25,1) var(--d, 0ms), filter .8s ease var(--d, 0ms); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+
+/* الإحصائيات */
+.xp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+.xp-stat { text-align: center; padding: 22px 10px; border-radius: 22px; background: rgba(8,8,10,.72); border: 1px solid #23242c; backdrop-filter: blur(6px); }
+.xp-stat b { display: block; font-size: 2.4rem; font-weight: 800; background: linear-gradient(180deg, #fff, #8f94a3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.xp-stat span { color: #a1a1aa; font-weight: 700; }
+
+/* الشبكات */
+.xp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; perspective: 1100px; }
+.xp-big { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+/* البطاقة */
+.tcard {
+  --c: #fff; --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 10px; align-content: start;
+  padding: 24px; border-radius: 24px; cursor: pointer; text-align: start;
+  background: linear-gradient(160deg, rgba(20,20,26,.9), rgba(8,8,10,.85));
+  border: 1px solid color-mix(in srgb, var(--c) 22%, #23242c);
+  backdrop-filter: blur(8px);
+  transform-style: preserve-3d; touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+}
+.tcard.in { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.2,.9,.25,1), border-color .3s, box-shadow .3s; }
+.tcard.in.tilt { transition: transform .08s linear, border-color .3s, box-shadow .3s; border-color: color-mix(in srgb, var(--c) 65%, transparent); box-shadow: 0 24px 50px rgba(0,0,0,.55), 0 0 36px color-mix(in srgb, var(--c) 28%, transparent); }
+.tcard.in.press { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.95); }
+.tcard::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); }
+.tcard.tilt::before { opacity: 1; }
+.tcard::after { content: ""; position: absolute; top: 0; inset-inline: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--c), transparent); opacity: .7; }
+.tc-ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-style: normal; font-size: 1.6rem; color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, #0c0c10); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); transform: translateZ(30px); transition: transform .3s; }
+.tc-ic svg { width: 28px; height: 28px; }
+.tcard.tilt .tc-ic { transform: translateZ(50px) scale(1.08) rotate(-4deg); }
+.tcard h3 { font-size: 1.1rem; font-weight: 800; transform: translateZ(20px); }
+.tcard p { color: #a1a1aa; line-height: 1.9; font-size: .9rem; transform: translateZ(10px); }
+.tc-tag { width: fit-content; margin-top: 4px; padding: 3px 14px; border-radius: 12px; font-size: .75rem; font-weight: 800; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.xp-big .tcard { padding: 32px 28px; min-height: 270px; }
+.xp-big .tcard h3 { font-size: 1.35rem; }
+.xp-big .tcard p { font-size: 1rem; }
+.xp-big .tc-ic { width: 66px; height: 66px; border-radius: 20px; }
+.xp-big .tc-ic svg { width: 34px; height: 34px; }
+
+.xp-cta { text-align: center; display: grid; gap: 20px; justify-items: center; padding: 50px 20px; border-radius: 30px; background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(8,8,10,.8)); border: 1px solid #2a2b33; }
+.xp-cta h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+@media (hover: hover) { .tcard.in:hover { border-color: color-mix(in srgb, var(--c) 50%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; transition: none; } .tcard.in { transition: none; } .xp-head h2 em { animation: none; } }
 `;
 
 
@@ -22318,47 +22325,59 @@ try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;
     </div>
   </section>
 
-  <section id="explore" class="explore">
-    <div class="xhead rv">
-      <span class="xtag">EXPLORE · الميزات</span>
-      <h2>كل اللي تحتاجه لسيرفرك <em>بمكان واحد</em></h2>
-      <p>أنظمة متكاملة تشتغل مع بعض، وتنضبط كلها من لوحة تحكم وحدة.</p>
+  <section id="explore" class="xp">
+    <div class="xp-head rv">
+      <span class="xp-tag">EXPLORE · اكتشف النظام</span>
+      <h2>كل اللي يحتاجه سيرفرك <em>بمكان واحد</em></h2>
+      <p>أكثر من 40 نظام جاهز، تتحكم فيهم كلهم من لوحة واحدة بدون ما تكتب سطر كود.</p>
     </div>
 
-    <div class="xhero">
-      <article class="xcard big tilt rv" data-n="01">
-        <span class="xic">🛡️</span>
-        <h3>حماية ذكية ضد التخريب</h3>
-        <p>Anti-Nuke تراقب الباند والطرد والرومات والرتب، وإذا تجاوز أحد الحد خلال 60 ثانية البوت يعاقبه تلقائياً ويرسل تقرير فوري.</p>
-        <div class="xtags"><i>Anti-Nuke</i><i>Whitelist</i><i>حدود الأوامر</i></div>
+    <div class="xp-stats rv">
+      <div class="xp-stat"><b data-n="40">0</b><span>نظام متكامل</span></div>
+      <div class="xp-stat"><b data-n="150">0</b><span>أمر جاهز</span></div>
+      <div class="xp-stat"><b data-n="60">0</b><span>نوع لوق</span></div>
+      <div class="xp-stat"><b data-n="24" data-s="/7">0</b><span>تشغيل مستمر</span></div>
+    </div>
+
+    <div class="xp-grid xp-big">
+      <article class="tcard rv" style="--c:#ef4444">
+        <i class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></svg></i>
+        <h3>الحماية الذكية Anti-Nuke</h3>
+        <p>تراقب الباند والطرد وحذف الرومات والرتب، وإذا تجاوز أحد الحد خلال 60 ثانية تنفذ عليه العقوبة فوراً مع تقرير كامل.</p>
+        <span class="tc-tag">حماية</span>
       </article>
-      <article class="xcard big tilt rv" data-n="02">
-        <span class="xic">🎫</span>
-        <h3>نظام تذاكر احترافي</h3>
-        <p>3 لوحات تذاكر، استلام، تقييم، سجل كامل بصفحة مشاهدة، واختصارات كتابية، ومساعد ذكاء اصطناعي.</p>
-        <div class="xtags"><i>Transcripts</i><i>Rating</i><i>AI</i></div>
+      <article class="tcard rv" style="--c:#3b82f6">
+        <i class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v10"/></svg></i>
+        <h3>نظام التذاكر الاحترافي</h3>
+        <p>أزرار وقوائم، استلام وتقييم، سجل كامل بصفحة ويب، ومساعد ذكاء اصطناعي يرد على الأعضاء.</p>
+        <span class="tc-tag">دعم فني</span>
+      </article>
+      <article class="tcard rv" style="--c:#22c55e">
+        <i class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.7 2.5 1.8c0 2.4-5 1.2-5 3.7 0 1.1 1 1.8 2.5 1.8s2.5-.6 2.5-1.6"/></svg></i>
+        <h3>اقتصاد OPS Coin</h3>
+        <p>رصيد ومكافأة يومية وتحويل آمن برمز تحقق، وتوب الأغنياء، وشراء البريميوم بالعملات.</p>
+        <span class="tc-tag">اقتصاد</span>
       </article>
     </div>
 
-    <div class="xgrid">
-      <article class="xcard tilt rv" data-n="03"><span class="xic">📜</span><h3>لوقات مفصلة</h3><p>سجل لكل حدث بالسيرفر مع منفذ الإجراء من Audit Log.</p></article>
-      <article class="xcard tilt rv" data-n="04"><span class="xic">👋</span><h3>ترحيب بالصور</h3><p>صورة ترحيب مصممة بالسحب والتحجيم مع متغيرات للداعي.</p></article>
-      <article class="xcard tilt rv" data-n="05"><span class="xic">🏆</span><h3>مستويات ومكافآت</h3><p>XP كتابي وصوتي ورتب تنعطى تلقائياً عند بلوغ مستوى.</p></article>
-      <article class="xcard tilt rv" data-n="06"><span class="xic">🪙</span><h3>اقتصاد OPS Coin</h3><p>رصيد، مكافأة يومية، تحويل بكود تحقق، وتوب الأغنياء.</p></article>
-      <article class="xcard tilt rv" data-n="07"><span class="xic">🎙️</span><h3>رومات مؤقتة</h3><p>غرفة صوتية خاصة لكل عضو مع لوحة تحكم بالأزرار.</p></article>
-      <article class="xcard tilt rv" data-n="08"><span class="xic">🎮</span><h3>رومات الألعاب</h3><p>اختيار اللعبة وعدد المقاعد تلقائياً بعد الانضمام.</p></article>
-      <article class="xcard tilt rv" data-n="09"><span class="xic">🎵</span><h3>نغم الموسيقى</h3><p>تشغيل الأغاني بالروابط مع لوحة تحكم كاملة.</p></article>
-      <article class="xcard tilt rv" data-n="10"><span class="xic">📝</span><h3>نظام التقديم</h3><p>نماذج أسئلة بقبول ورفض ورتب ورسائل تلقائية.</p></article>
-      <article class="xcard tilt rv" data-n="11"><span class="xic">🧩</span><h3>إيمبد ومكونات V2</h3><p>صمم رسائلك بأزرار وقوائم ومعارض صور.</p></article>
-      <article class="xcard tilt rv" data-n="12"><span class="xic">⚡</span><h3>رد وتفاعل تلقائي</h3><p>ردود بالكلمات المفتاحية وإيموجيات وخطوط فاصلة.</p></article>
-      <article class="xcard tilt rv" data-n="13"><span class="xic">🪶</span><h3>الزاجل</h3><p>رسائل بهوية مخفية مع زر إبلاغ للإدارة.</p></article>
-      <article class="xcard tilt rv" data-n="14"><span class="xic">👥</span><h3>إدارة الطاقم</h3><p>رادار، إجازات، مناوبات، موافقات، ومهام الفريق.</p></article>
+    <div class="xp-grid">
+      <article class="tcard rv" style="--c:#f59e0b"><i class="tc-ic">📜</i><h3>لوقات تفصيلية</h3><p>أكثر من 28 نوع لوق بألوان وقنوات مخصصة.</p></article>
+      <article class="tcard rv" style="--c:#a855f7"><i class="tc-ic">🎨</i><h3>ترحيب بالصور</h3><p>صمم صورة الترحيب بالسحب والإفلات.</p></article>
+      <article class="tcard rv" style="--c:#ec4899"><i class="tc-ic">🏆</i><h3>مستويات ومكافآت</h3><p>XP كتابي وصوتي ورتب تلقائية.</p></article>
+      <article class="tcard rv" style="--c:#06b6d4"><i class="tc-ic">🎙️</i><h3>روم مؤقت</h3><p>غرف صوتية خاصة وغرف ألعاب.</p></article>
+      <article class="tcard rv" style="--c:#ef4444"><i class="tc-ic">🖼️</i><h3>حماية الصور</h3><p>كشف الصور الاحتيالية و +18.</p></article>
+      <article class="tcard rv" style="--c:#8b5cf6"><i class="tc-ic">🎵</i><h3>نغم الموسيقى</h3><p>تشغيل الأغاني بلوحة تحكم كاملة.</p></article>
+      <article class="tcard rv" style="--c:#10b981"><i class="tc-ic">📝</i><h3>نظام التقديم</h3><p>نماذج وأسئلة وقبول ورفض تلقائي.</p></article>
+      <article class="tcard rv" style="--c:#f97316"><i class="tc-ic">⚡</i><h3>رد وتفاعل تلقائي</h3><p>ردود وإيموجيات وخطوط فاصلة.</p></article>
+      <article class="tcard rv" style="--c:#3b82f6"><i class="tc-ic">👥</i><h3>إدارة الطاقم</h3><p>رادار ومناوبات وإجازات ومهام.</p></article>
+      <article class="tcard rv" style="--c:#eab308"><i class="tc-ic">⏳</i><h3>رتب مؤقتة</h3><p>رتب وحظر بمدة وتنشال تلقائياً.</p></article>
+      <article class="tcard rv" style="--c:#14b8a6"><i class="tc-ic">🪶</i><h3>الزاجل</h3><p>رسائل بهوية مخفية للأعضاء.</p></article>
+      <article class="tcard rv" style="--c:#f43f5e"><i class="tc-ic">⭐</i><h3>OPS Premium</h3><p>مزايا حصرية وسعة ضخمة وأولوية.</p></article>
     </div>
 
-    <div class="xcta rv">
-      <h3>جاهز تبدأ؟</h3>
-      <p>سجل دخول بحساب ديسكورد واختر سيرفرك.</p>
-      <a class="hbtn solid" href="/login"><span class="bt">ابدأ الآن</span></a>
+    <div class="xp-cta rv">
+      <h2>جاهز تبدأ؟</h2>
+      <a class="hbtn solid" href="/login"><span class="bt">ابدأ الآن مجاناً</span></a>
     </div>
   </section>
     <section class="explore" style="display:block">
@@ -22404,9 +22423,59 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
   }).catch(function () {});
 })();
 </script>
-  <script src="/app.js"></script>
-    <script src="/ops-ui.js"></script>
-</body>
+  <script>
+  (function () {
+    var els = document.querySelectorAll('.rv');
+    els.forEach(function (e, i) { e.style.setProperty('--d', ((i % 3) * 90) + 'ms'); });
+
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+      });
+    }, { threshold: .15 });
+    els.forEach(function (e) { io.observe(e); });
+
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        var b = x.target.querySelector('b');
+        var to = +b.dataset.n, suf = b.dataset.s || '+', t0 = performance.now();
+        (function tick(t) {
+          var p = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          b.textContent = v + suf;
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+        cio.unobserve(x.target);
+      });
+    }, { threshold: .5 });
+    document.querySelectorAll('.xp-stat').forEach(function (e) { cio.observe(e); });
+
+    // انحناء 3D مع الماوس / اللمس
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.tcard').forEach(function (c) {
+      if (reduce) return;
+      function move(e) {
+        var p = e.touches ? e.touches[0] : e;
+        var r = c.getBoundingClientRect();
+        var x = (p.clientX - r.left) / r.width, y = (p.clientY - r.top) / r.height;
+        c.style.setProperty('--rx', ((.5 - y) * 16) + 'deg');
+        c.style.setProperty('--ry', ((x - .5) * 16) + 'deg');
+        c.style.setProperty('--mx', (x * 100) + '%');
+        c.style.setProperty('--my', (y * 100) + '%');
+        c.classList.add('tilt');
+      }
+      function leave() {
+        c.classList.remove('tilt');
+        c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+      }
+      c.addEventListener('pointermove', move);
+      c.addEventListener('pointerleave', leave);
+      c.addEventListener('pointerdown', function (e) { move(e); c.classList.add('press'); });
+      c.addEventListener('pointerup', function () { c.classList.remove('press'); setTimeout(leave, 180); });
+      c.addEventListener('pointercancel', function () { c.classList.remove('press'); leave(); });
+    });
+  })();
+  </script>
   <script src="/app.js"></script>
     <script src="/ops-ui.js"></script>
 </body>
