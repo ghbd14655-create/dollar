@@ -22219,63 +22219,56 @@ html[dir="ltr"] body.open .drawer { transform: none; }
 html[dir="ltr"] .ops-ui { inset-inline-start: 14px; }
 html[dir="ltr"] .msubitem:hover { transform: none; }
 html[dir="ltr"] .rmrow:hover { transform: translateX(3px); }
-/* ===== صفحة الاستكشاف (Explore) ===== */
-.xp { position: relative; z-index: 2; padding: 90px clamp(16px, 5vw, 80px) 70px; display: grid; gap: 38px; max-width: 1240px; margin: 0 auto; }
-.xp-head { text-align: center; display: grid; gap: 14px; justify-items: center; }
-.xp-tag { direction: ltr; padding: 8px 20px; border-radius: 20px; border: 1px solid #3a3a42; background: rgba(0,0,0,.6); font-weight: 800; font-size: .8rem; letter-spacing: 2px; color: #d4d4d8; }
-.xp-head h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.4; }
-.xp-head h2 em { font-style: normal; background: linear-gradient(90deg, #fff, #71717a, #fff); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: xpshine 4s linear infinite; }
-.xp-head p { color: #a1a1aa; max-width: 620px; line-height: 2; }
-@keyframes xpshine { to { background-position: -200% 0; } }
+/* ===== الاستكشاف الأسطوري ===== */
+.mq { position: relative; z-index: 2; overflow: hidden; padding: 16px 0; border-block: 1px solid rgba(255,255,255,.14); background: rgba(5,5,6,.78); backdrop-filter: blur(8px); direction: ltr; }
+.mq + .mq { border-top: 0; background: #fff; color: #000; }
+.mq-track { display: flex; width: max-content; animation: mqmove 26s linear infinite; }
+.mq.rev .mq-track { animation-direction: reverse; animation-duration: 32s; }
+.mq-track span { padding: 0 34px; font: 800 1.15rem Cairo, sans-serif; letter-spacing: 3px; white-space: nowrap; }
+.mq:not(.rev) { color: #fff; }
+@keyframes mqmove { to { transform: translateX(-50%); } }
 
-/* الظهور التدريجي عند النزول */
-.rv { opacity: 0; transform: translateY(50px) scale(.96); filter: blur(6px); transition: opacity .8s ease var(--d, 0ms), transform .8s cubic-bezier(.2,.9,.25,1) var(--d, 0ms), filter .8s ease var(--d, 0ms); }
+.ex { position: relative; z-index: 2; width: min(1240px, 100% - 32px); margin: 0 auto; padding: 90px 0 110px; }
+.ex-head { display: grid; gap: 16px; justify-items: center; text-align: center; margin-bottom: 44px; }
+.ex-head h2 { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.3; }
+.ex-head h2 em { font-style: normal; background: linear-gradient(90deg, #fff, #8f94a3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ex-head p { color: #a1a5b3; max-width: 560px; line-height: 2; }
+
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; perspective: 1200px; }
+.ex-grid.big { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ex-grid.big .tc-in { padding: 38px 28px; min-height: 250px; }
+.ex-grid.big .e { font-size: 3.6rem; width: 92px; height: 92px; }
+
+/* ظهور تدريجي */
+.rv { opacity: 0; transform: translateY(60px) scale(.94); filter: blur(6px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1), filter .8s ease; }
 .rv.in { opacity: 1; transform: none; filter: none; }
-
-/* الإحصائيات */
-.xp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
-.xp-stat { text-align: center; padding: 22px 10px; border-radius: 22px; background: rgba(8,8,10,.72); border: 1px solid #23242c; backdrop-filter: blur(6px); }
-.xp-stat b { display: block; font-size: 2.4rem; font-weight: 800; background: linear-gradient(180deg, #fff, #8f94a3); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.xp-stat span { color: #a1a1aa; font-weight: 700; }
-
-/* الشبكات */
-.xp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; perspective: 1100px; }
-.xp-big { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.tc[data-d="1"].rv { transition-delay: .12s; }
+.tc[data-d="2"].rv { transition-delay: .24s; }
 
 /* البطاقة */
-.tcard {
-  --c: #fff; --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
-  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 10px; align-content: start;
-  padding: 24px; border-radius: 24px; cursor: pointer; text-align: start;
-  background: linear-gradient(160deg, rgba(20,20,26,.9), rgba(8,8,10,.85));
-  border: 1px solid color-mix(in srgb, var(--c) 22%, #23242c);
-  backdrop-filter: blur(8px);
-  transform-style: preserve-3d; touch-action: pan-y; -webkit-tap-highlight-color: transparent;
-}
-.tcard.in { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.2,.9,.25,1), border-color .3s, box-shadow .3s; }
-.tcard.in.tilt { transition: transform .08s linear, border-color .3s, box-shadow .3s; border-color: color-mix(in srgb, var(--c) 65%, transparent); box-shadow: 0 24px 50px rgba(0,0,0,.55), 0 0 36px color-mix(in srgb, var(--c) 28%, transparent); }
-.tcard.in.press { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.95); }
-.tcard::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); }
-.tcard.tilt::before { opacity: 1; }
-.tcard::after { content: ""; position: absolute; top: 0; inset-inline: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--c), transparent); opacity: .7; }
-.tc-ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-style: normal; font-size: 1.6rem; color: var(--c);
-  background: color-mix(in srgb, var(--c) 14%, #0c0c10); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); transform: translateZ(30px); transition: transform .3s; }
-.tc-ic svg { width: 28px; height: 28px; }
-.tcard.tilt .tc-ic { transform: translateZ(50px) scale(1.08) rotate(-4deg); }
-.tcard h3 { font-size: 1.1rem; font-weight: 800; transform: translateZ(20px); }
-.tcard p { color: #a1a1aa; line-height: 1.9; font-size: .9rem; transform: translateZ(10px); }
-.tc-tag { width: fit-content; margin-top: 4px; padding: 3px 14px; border-radius: 12px; font-size: .75rem; font-weight: 800; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
-.xp-big .tcard { padding: 32px 28px; min-height: 270px; }
-.xp-big .tcard h3 { font-size: 1.35rem; }
-.xp-big .tcard p { font-size: 1rem; }
-.xp-big .tc-ic { width: 66px; height: 66px; border-radius: 20px; }
-.xp-big .tc-ic svg { width: 34px; height: 34px; }
+.tc { position: relative; transform-style: preserve-3d; --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tc.in { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .15s ease-out, opacity .8s, filter .8s; }
+.tc.in.leave { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.tc.in.press { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.93); transition: transform .12s ease; }
+.tc-in { position: relative; overflow: hidden; height: 100%; padding: 30px 24px; border-radius: 26px; display: grid; gap: 14px; align-content: start; background: linear-gradient(145deg, rgba(22,22,28,.88), rgba(8,8,10,.88)); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(8px); box-shadow: 0 14px 40px rgba(0,0,0,.5); transition: border-color .3s, box-shadow .3s; }
+.tc-in::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx) var(--my), rgba(255,255,255,.2), transparent 55%); }
+.tc-in::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); transform: skewX(-18deg); }
+.tc:hover .tc-in { border-color: rgba(255,255,255,.65); box-shadow: 0 26px 60px rgba(0,0,0,.7), 0 0 34px rgba(255,255,255,.12); }
+.tc:hover .tc-in::before { opacity: 1; }
+.tc:hover .tc-in::after { animation: tcshine .9s ease; }
+@keyframes tcshine { to { left: 140%; } }
+.tc .e { font-style: normal; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; font-size: 2.2rem; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); transform: translateZ(40px); transition: transform .3s ease; }
+.tc:hover .e { transform: translateZ(60px) scale(1.12) rotate(-6deg); }
+.tc h3 { font-size: 1.25rem; font-weight: 800; transform: translateZ(24px); }
+.tc p { color: #a1a5b3; line-height: 1.9; transform: translateZ(14px); }
+.ex-grid.faq { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 
-.xp-cta { text-align: center; display: grid; gap: 20px; justify-items: center; padding: 50px 20px; border-radius: 30px; background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(8,8,10,.8)); border: 1px solid #2a2b33; }
-.xp-cta h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
-@media (hover: hover) { .tcard.in:hover { border-color: color-mix(in srgb, var(--c) 50%, transparent); } }
-@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; transition: none; } .tcard.in { transition: none; } .xp-head h2 em { animation: none; } }
+@media (hover: none) { .tc:hover .tc-in::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mq-track { animation: none; }
+  .rv { opacity: 1; transform: none; filter: none; transition: none; }
+  .tc.in { transform: none !important; }
+}
 `;
 
 
@@ -22325,71 +22318,50 @@ try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;
     </div>
   </section>
 
-  <section id="explore" class="xp">
-    <div class="xp-head rv">
-      <span class="xp-tag">EXPLORE · اكتشف النظام</span>
-      <h2>كل اللي يحتاجه سيرفرك <em>بمكان واحد</em></h2>
-      <p>أكثر من 40 نظام جاهز، تتحكم فيهم كلهم من لوحة واحدة بدون ما تكتب سطر كود.</p>
+  <div class="mq">
+    <div class="mq-track"><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span></div>
+  </div>
+  <div class="mq rev">
+    <div class="mq-track"><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span></div>
+  </div>
+
+  <section id="explore" class="ex">
+    <div class="ex-head rv">
+      <span class="tagpill">EXPLORE THE SYSTEM ✦</span>
+      <h2>كل شي تحتاجه <em>بمكان واحد</em></h2>
+      <p>أنظمة متكاملة تشتغل مع بعض، من الحماية للاقتصاد، كلها من لوحة تحكم وحدة.</p>
     </div>
 
-    <div class="xp-stats rv">
-      <div class="xp-stat"><b data-n="40">0</b><span>نظام متكامل</span></div>
-      <div class="xp-stat"><b data-n="150">0</b><span>أمر جاهز</span></div>
-      <div class="xp-stat"><b data-n="60">0</b><span>نوع لوق</span></div>
-      <div class="xp-stat"><b data-n="24" data-s="/7">0</b><span>تشغيل مستمر</span></div>
+    <div class="ex-grid big">
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🛡️</i><h3>حماية ذكية</h3><p>Anti-Nuke ضد التخريب والريد، مع حدود قابلة للتخصيص وقائمة بيضاء.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">🎫</i><h3>نظام التذاكر</h3><p>تذاكر احترافية بسجلات كاملة، استلام، تقييم، واختصارات سريعة.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">📜</i><h3>لوقات مفصلة</h3><p>سجل لكل حدث بالسيرفر مع منفذ الإجراء من سجل التدقيق.</p></div></div>
     </div>
 
-    <div class="xp-grid xp-big">
-      <article class="tcard rv" style="--c:#ef4444">
-        <i class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></svg></i>
-        <h3>الحماية الذكية Anti-Nuke</h3>
-        <p>تراقب الباند والطرد وحذف الرومات والرتب، وإذا تجاوز أحد الحد خلال 60 ثانية تنفذ عليه العقوبة فوراً مع تقرير كامل.</p>
-        <span class="tc-tag">حماية</span>
-      </article>
-      <article class="tcard rv" style="--c:#3b82f6">
-        <i class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v10"/></svg></i>
-        <h3>نظام التذاكر الاحترافي</h3>
-        <p>أزرار وقوائم، استلام وتقييم، سجل كامل بصفحة ويب، ومساعد ذكاء اصطناعي يرد على الأعضاء.</p>
-        <span class="tc-tag">دعم فني</span>
-      </article>
-      <article class="tcard rv" style="--c:#22c55e">
-        <i class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.7 2.5 1.8c0 2.4-5 1.2-5 3.7 0 1.1 1 1.8 2.5 1.8s2.5-.6 2.5-1.6"/></svg></i>
-        <h3>اقتصاد OPS Coin</h3>
-        <p>رصيد ومكافأة يومية وتحويل آمن برمز تحقق، وتوب الأغنياء، وشراء البريميوم بالعملات.</p>
-        <span class="tc-tag">اقتصاد</span>
-      </article>
+    <div class="ex-grid">
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🪙</i><h3>OPS Coin</h3><p>اقتصاد داخلي: رصيد، مكافأة يومية، تحويل آمن بكود تحقق، وتوب.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">📈</i><h3>المستويات</h3><p>XP كتابي وصوتي مع رتب مكافآت تلقائية ورسائل تهنئة.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">👋</i><h3>ترحيب بالصور</h3><p>صور ترحيب مخصصة تسحب وتحرك العناصر بنفسك.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🎙️</i><h3>روم مؤقت</h3><p>غرف صوتية خاصة بلوحة تحكم كاملة، مع رومات ألعاب.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">📝</i><h3>التقديم</h3><p>نماذج تقديم بأسئلة، قبول ورفض، ورتب تلقائية.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">🎵</i><h3>نغم</h3><p>تشغيل موسيقى بالروم الصوتي مع لوحة تحكم كاملة.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🖼️</i><h3>حماية الصور</h3><p>كشف الصور الاحتيالية والمشابهة وحذفها ومعاقبة صاحبها.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">🎨</i><h3>نظام الألوان</h3><p>رتب ألوان جاهزة وصورة قائمة تلقائية بأشكال مختلفة.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">🪶</i><h3>الزاجل</h3><p>رسائل بهوية مخفية مع زر إبلاغ للإدارة.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">👥</i><h3>إدارة الطاقم</h3><p>رادار، إجازات، مناوبات، مهام، ومركز موافقات.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">⚙️</i><h3>أوامر كاملة</h3><p>أوامر إدارية وعامة مع اختصارات وصلاحيات لكل أمر.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">⭐</i><h3>OPS Premium</h3><p>ميزات حصرية: إيمبد 10KB، حماية خاصة، توبات غير محدودة.</p></div></div>
     </div>
 
-    <div class="xp-grid">
-      <article class="tcard rv" style="--c:#f59e0b"><i class="tc-ic">📜</i><h3>لوقات تفصيلية</h3><p>أكثر من 28 نوع لوق بألوان وقنوات مخصصة.</p></article>
-      <article class="tcard rv" style="--c:#a855f7"><i class="tc-ic">🎨</i><h3>ترحيب بالصور</h3><p>صمم صورة الترحيب بالسحب والإفلات.</p></article>
-      <article class="tcard rv" style="--c:#ec4899"><i class="tc-ic">🏆</i><h3>مستويات ومكافآت</h3><p>XP كتابي وصوتي ورتب تلقائية.</p></article>
-      <article class="tcard rv" style="--c:#06b6d4"><i class="tc-ic">🎙️</i><h3>روم مؤقت</h3><p>غرف صوتية خاصة وغرف ألعاب.</p></article>
-      <article class="tcard rv" style="--c:#ef4444"><i class="tc-ic">🖼️</i><h3>حماية الصور</h3><p>كشف الصور الاحتيالية و +18.</p></article>
-      <article class="tcard rv" style="--c:#8b5cf6"><i class="tc-ic">🎵</i><h3>نغم الموسيقى</h3><p>تشغيل الأغاني بلوحة تحكم كاملة.</p></article>
-      <article class="tcard rv" style="--c:#10b981"><i class="tc-ic">📝</i><h3>نظام التقديم</h3><p>نماذج وأسئلة وقبول ورفض تلقائي.</p></article>
-      <article class="tcard rv" style="--c:#f97316"><i class="tc-ic">⚡</i><h3>رد وتفاعل تلقائي</h3><p>ردود وإيموجيات وخطوط فاصلة.</p></article>
-      <article class="tcard rv" style="--c:#3b82f6"><i class="tc-ic">👥</i><h3>إدارة الطاقم</h3><p>رادار ومناوبات وإجازات ومهام.</p></article>
-      <article class="tcard rv" style="--c:#eab308"><i class="tc-ic">⏳</i><h3>رتب مؤقتة</h3><p>رتب وحظر بمدة وتنشال تلقائياً.</p></article>
-      <article class="tcard rv" style="--c:#14b8a6"><i class="tc-ic">🪶</i><h3>الزاجل</h3><p>رسائل بهوية مخفية للأعضاء.</p></article>
-      <article class="tcard rv" style="--c:#f43f5e"><i class="tc-ic">⭐</i><h3>OPS Premium</h3><p>مزايا حصرية وسعة ضخمة وأولوية.</p></article>
+    <div class="ex-head rv" style="margin-top:70px">
+      <h2>أسئلة <em>شائعة</em></h2>
     </div>
-
-    <div class="xp-cta rv">
-      <h2>جاهز تبدأ؟</h2>
-      <a class="hbtn solid" href="/login"><span class="bt">ابدأ الآن مجاناً</span></a>
+    <div class="ex-grid faq">
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🤖</i><h3>شو هو OPS System؟</h3><p>بوت ديسكورد عربي متكامل لإدارة وحماية السيرفرات، مع لوحة تحكم على الويب.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">➕</i><h3>كيف أضيف البوت؟</h3><p>سجّل دخول بحساب ديسكورد، اختر سيرفرك، واضغط "دعوة البوت".</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">🔒</i><h3>فيه حماية من التخريب؟</h3><p>أكيد، حماية ذكية بحدود قابلة للتخصيص وقائمة بيضاء وسجلات.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">💸</i><h3>هل البوت مجاني؟</h3><p>معظم الميزات مجانية، وفي نسخة OPS Premium بميزات إضافية.</p></div></div>
     </div>
-  </section>
-    <section class="explore" style="display:block">
-    <h2>أسئلة شائعة</h2>
-    <h3>شو هو OPS System؟</h3>
-    <p>بوت ديسكورد عربي متكامل لإدارة وحماية السيرفرات، مع لوحة تحكم على الويب.</p>
-    <h3>كيف أضيف البوت لسيرفري؟</h3>
-    <p>سجّل دخول بحساب ديسكورد من الموقع، اختر سيرفرك، واضغط "دعوة البوت".</p>
-    <h3>هل فيه نظام تذاكر وحماية من التخريب؟</h3>
-    <p>أكيد، فيه تذاكر مع سجلات، وحماية ذكية بحدود قابلة للتخصيص وقائمة بيضاء.</p>
-    <h3>هل البوت مجاني؟</h3>
-    <p>معظم الميزات مجانية، وفي نسخة OPS Premium بميزات إضافية.</p>
   </section>
   <script>
   (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="2-OQa7Y4SpHBj5SjNjK-F";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
@@ -22425,54 +22397,37 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 </script>
   <script>
   (function () {
-    var els = document.querySelectorAll('.rv');
-    els.forEach(function (e, i) { e.style.setProperty('--d', ((i % 3) * 90) + 'ms'); });
+    var cards = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      cards.forEach(function (c) { io.observe(c); });
+    } else cards.forEach(function (c) { c.classList.add('in'); });
 
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (x) {
-        if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
-      });
-    }, { threshold: .15 });
-    els.forEach(function (e) { io.observe(e); });
-
-    var cio = new IntersectionObserver(function (es) {
-      es.forEach(function (x) {
-        if (!x.isIntersecting) return;
-        var b = x.target.querySelector('b');
-        var to = +b.dataset.n, suf = b.dataset.s || '+', t0 = performance.now();
-        (function tick(t) {
-          var p = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
-          b.textContent = v + suf;
-          if (p < 1) requestAnimationFrame(tick);
-        })(t0);
-        cio.unobserve(x.target);
-      });
-    }, { threshold: .5 });
-    document.querySelectorAll('.xp-stat').forEach(function (e) { cio.observe(e); });
-
-    // انحناء 3D مع الماوس / اللمس
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('.tcard').forEach(function (c) {
-      if (reduce) return;
-      function move(e) {
-        var p = e.touches ? e.touches[0] : e;
+    var fine = window.matchMedia('(hover: hover)').matches;
+    document.querySelectorAll('.tc').forEach(function (c) {
+      var inner = c.querySelector('.tc-in');
+      function tilt(e) {
         var r = c.getBoundingClientRect();
-        var x = (p.clientX - r.left) / r.width, y = (p.clientY - r.top) / r.height;
-        c.style.setProperty('--rx', ((.5 - y) * 16) + 'deg');
-        c.style.setProperty('--ry', ((x - .5) * 16) + 'deg');
-        c.style.setProperty('--mx', (x * 100) + '%');
-        c.style.setProperty('--my', (y * 100) + '%');
-        c.classList.add('tilt');
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--ry', ((x - 0.5) * 22) + 'deg');
+        c.style.setProperty('--rx', ((0.5 - y) * 22) + 'deg');
+        inner.style.setProperty('--mx', (x * 100) + '%');
+        inner.style.setProperty('--my', (y * 100) + '%');
       }
-      function leave() {
-        c.classList.remove('tilt');
+      function reset() {
+        c.classList.add('leave');
         c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+        setTimeout(function () { c.classList.remove('leave'); }, 620);
       }
-      c.addEventListener('pointermove', move);
-      c.addEventListener('pointerleave', leave);
-      c.addEventListener('pointerdown', function (e) { move(e); c.classList.add('press'); });
-      c.addEventListener('pointerup', function () { c.classList.remove('press'); setTimeout(leave, 180); });
-      c.addEventListener('pointercancel', function () { c.classList.remove('press'); leave(); });
+      c.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || fine) tilt(e); });
+      c.addEventListener('pointerleave', function () { c.classList.remove('press'); reset(); });
+      c.addEventListener('pointerdown', function (e) { tilt(e); c.classList.add('press'); });
+      c.addEventListener('pointerup', function () { c.classList.remove('press'); });
+      c.addEventListener('pointercancel', function () { c.classList.remove('press'); reset(); });
     });
   })();
   </script>
