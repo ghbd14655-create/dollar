@@ -22262,10 +22262,25 @@ html[dir="ltr"] .rmrow:hover { transform: translateX(3px); }
 .tc h3 { font-size: 1.25rem; font-weight: 800; transform: translateZ(24px); }
 .tc p { color: #a1a5b3; line-height: 1.9; transform: translateZ(14px); }
 .ex-grid.faq { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-
+/* ظهور تدريجي مرتبط بالسكرول */
+.mq.rv { transform: translateX(-60px) scaleX(.92); }
+.mq.rev.rv { transform: translateX(60px) scaleX(.92); }
+.mq.rv.in { transform: none; }
+.rv { will-change: opacity, transform; }
+.ex-head.rv { transform: translateY(40px); }
+.ex-head.rv.in { transform: none; }
+.ex-head .tagpill, .ex-head h2, .ex-head p { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.ex-head.in .tagpill { opacity: 1; transform: none; transition-delay: .1s; }
+.ex-head.in h2 { opacity: 1; transform: none; transition-delay: .25s; }
+.ex-head.in p { opacity: 1; transform: none; transition-delay: .4s; }
+.tc .e, .tc h3, .tc p { opacity: 0; transition: opacity .6s ease, transform .6s ease; }
+.tc.in .e { opacity: 1; transition-delay: .25s; }
+.tc.in h3 { opacity: 1; transition-delay: .4s; }
+.tc.in p { opacity: 1; transition-delay: .55s; }
 @media (hover: none) { .tc:hover .tc-in::after { animation: none; } }
 @media (prefers-reduced-motion: reduce) {
   .mq-track { animation: none; }
+    .ex-head .tagpill, .ex-head h2, .ex-head p, .tc .e, .tc h3, .tc p { opacity: 1; transform: none; transition: none; }
   .rv { opacity: 1; transform: none; filter: none; transition: none; }
   .tc.in { transform: none !important; }
 }
@@ -22318,10 +22333,10 @@ try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;
     </div>
   </section>
 
-  <div class="mq">
+  <div class="mq rv">
     <div class="mq-track"><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span><span>حيث تلتقي السرعة مع الذكاء ✦</span></div>
   </div>
-  <div class="mq rev">
+  <div class="mq rev rv" data-d="1">
     <div class="mq-track"><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span><span>WHERE SPEED MEETS INTELLIGENCE ✦</span></div>
   </div>
 
@@ -22398,12 +22413,22 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
   <script>
   (function () {
     var cards = document.querySelectorAll('.rv');
+    var lastY = window.scrollY, goingDown = true;
+    window.addEventListener('scroll', function () {
+      goingDown = window.scrollY >= lastY;
+      lastY = window.scrollY;
+    }, { passive: true });
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+          } else if (e.boundingClientRect.top > 0) {
+            // طلع لفوق وانخفت البطاقة تحت: ترجع مخفية عشان تنعاد الحركة لما ينزل من جديد
+            e.target.classList.remove('in');
+          }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
       cards.forEach(function (c) { io.observe(c); });
     } else cards.forEach(function (c) { c.classList.add('in'); });
 
