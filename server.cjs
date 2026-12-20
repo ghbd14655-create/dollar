@@ -734,7 +734,7 @@ app.get('/apple-touch-icon.png', sendIcon(180, false));
 app.get('/sw.js', (req, res) => {
   res.set({ 'Cache-Control': 'no-cache', 'Service-Worker-Allowed': '/' });
   res.type('application/javascript').send(`
-const CACHE = 'ops-shell-v2';
+const CACHE = 'ops-shell-v3';
 const SHELL = ['/style.css', '/logo.png', '/bg.jpg', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('push', (e) => {
   let d = {};
@@ -22391,7 +22391,7 @@ try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;
   });
 })();
 </script>
-  <section id="explore" class="ex">
+   <section id="explore" class="ex">
     <div class="ex-head rv">
       <span class="tagpill">EXPLORE THE SYSTEM ✦</span>
       <h2>كل شي تحتاجه <em>بمكان واحد</em></h2>
@@ -22399,36 +22399,49 @@ try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;
     </div>
 
     <div class="ex-grid big">
-      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🛡️</i><h3>حماية ذكية</h3><p>Anti-Nuke ضد التخريب والريد، مع حدود قابلة للتخصيص وقائمة بيضاء.</p></div></div>
-      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">🎫</i><h3>نظام التذاكر</h3><p>تذاكر احترافية بسجلات كاملة، استلام، تقييم، واختصارات سريعة.</p></div></div>
-      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">📜</i><h3>لوقات مفصلة</h3><p>سجل لكل حدث بالسيرفر مع منفذ الإجراء من سجل التدقيق.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-shield"/></svg></i><h3>حماية ذكية</h3><p>Anti-Nuke ضد التخريب والريد، مع حدود قابلة للتخصيص وقائمة بيضاء.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-ticket"/></svg></i><h3>نظام التذاكر</h3><p>تذاكر احترافية بسجلات كاملة، استلام، تقييم، واختصارات سريعة.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-doc"/></svg></i><h3>لوقات مفصلة</h3><p>سجل لكل حدث بالسيرفر مع منفذ الإجراء من سجل التدقيق.</p></div></div>
     </div>
 
     <div class="ex-grid">
-      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🪙</i><h3>OPS Coin</h3><p>اقتصاد داخلي: رصيد، مكافأة يومية، تحويل آمن بكود تحقق، وتوب.</p></div></div>
-      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">📈</i><h3>المستويات</h3><p>XP كتابي وصوتي مع رتب مكافآت تلقائية ورسائل تهنئة.</p></div></div>
-      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">👋</i><h3>ترحيب بالصور</h3><p>صور ترحيب مخصصة تسحب وتحرك العناصر بنفسك.</p></div></div>
-      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🎙️</i><h3>روم مؤقت</h3><p>غرف صوتية خاصة بلوحة تحكم كاملة، مع رومات ألعاب.</p></div></div>
-      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">📝</i><h3>التقديم</h3><p>نماذج تقديم بأسئلة، قبول ورفض، ورتب تلقائية.</p></div></div>
-      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">🎵</i><h3>نغم</h3><p>تشغيل موسيقى بالروم الصوتي مع لوحة تحكم كاملة.</p></div></div>
-      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🖼️</i><h3>حماية الصور</h3><p>كشف الصور الاحتيالية والمشابهة وحذفها ومعاقبة صاحبها.</p></div></div>
-      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">🎨</i><h3>نظام الألوان</h3><p>رتب ألوان جاهزة وصورة قائمة تلقائية بأشكال مختلفة.</p></div></div>
-      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">🪶</i><h3>الزاجل</h3><p>رسائل بهوية مخفية مع زر إبلاغ للإدارة.</p></div></div>
-      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">👥</i><h3>إدارة الطاقم</h3><p>رادار، إجازات، مناوبات، مهام، ومركز موافقات.</p></div></div>
-      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">⚙️</i><h3>أوامر كاملة</h3><p>أوامر إدارية وعامة مع اختصارات وصلاحيات لكل أمر.</p></div></div>
-      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">⭐</i><h3>OPS Premium</h3><p>ميزات حصرية: إيمبد 10KB، حماية خاصة، توبات غير محدودة.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-coin"/></svg></i><h3>OPS Coin</h3><p>اقتصاد داخلي: رصيد، مكافأة يومية، تحويل آمن بكود تحقق، وتوب.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-trend"/></svg></i><h3>المستويات</h3><p>XP كتابي وصوتي مع رتب مكافآت تلقائية ورسائل تهنئة.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-userplus"/></svg></i><h3>ترحيب بالصور</h3><p>صور ترحيب مخصصة تسحب وتحرك العناصر بنفسك.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-mic"/></svg></i><h3>روم مؤقت</h3><p>غرف صوتية خاصة بلوحة تحكم كاملة، مع رومات ألعاب.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-clip"/></svg></i><h3>التقديم</h3><p>نماذج تقديم بأسئلة، قبول ورفض، ورتب تلقائية.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-music"/></svg></i><h3>نغم</h3><p>تشغيل موسيقى بالروم الصوتي مع لوحة تحكم كاملة.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-image"/></svg></i><h3>حماية الصور</h3><p>كشف الصور الاحتيالية والمشابهة وحذفها ومعاقبة صاحبها.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-palette"/></svg></i><h3>نظام الألوان</h3><p>رتب ألوان جاهزة وصورة قائمة تلقائية بأشكال مختلفة.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-feather"/></svg></i><h3>الزاجل</h3><p>رسائل بهوية مخفية مع زر إبلاغ للإدارة.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-staff"/></svg></i><h3>إدارة الطاقم</h3><p>رادار، إجازات، مناوبات، مهام، ومركز موافقات.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-bolt"/></svg></i><h3>أوامر كاملة</h3><p>أوامر إدارية وعامة مع اختصارات وصلاحيات لكل أمر.</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-crown"/></svg></i><h3>OPS Premium</h3><p>ميزات حصرية: إيمبد 10KB، حماية خاصة، توبات غير محدودة.</p></div></div>
     </div>
 
     <div class="ex-head rv" style="margin-top:70px">
       <h2>أسئلة <em>شائعة</em></h2>
     </div>
     <div class="ex-grid faq">
-      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e">🤖</i><h3>شو هو OPS System؟</h3><p>بوت ديسكورد عربي متكامل لإدارة وحماية السيرفرات، مع لوحة تحكم على الويب.</p></div></div>
-      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">➕</i><h3>كيف أضيف البوت؟</h3><p>سجّل دخول بحساب ديسكورد، اختر سيرفرك، واضغط "دعوة البوت".</p></div></div>
-      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e">🔒</i><h3>فيه حماية من التخريب؟</h3><p>أكيد، حماية ذكية بحدود قابلة للتخصيص وقائمة بيضاء وسجلات.</p></div></div>
-      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e">💸</i><h3>هل البوت مجاني؟</h3><p>معظم الميزات مجانية، وفي نسخة OPS Premium بميزات إضافية.</p></div></div>
+      <div class="tc rv" data-d="0"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-bot"/></svg></i><h3>شو هو OPS System؟</h3><p>بوت ديسكورد عربي متكامل لإدارة وحماية السيرفرات، مع لوحة تحكم على الويب.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-plus"/></svg></i><h3>كيف أضيف البوت؟</h3><p>سجّل دخول بحساب ديسكورد، اختر سيرفرك، واضغط "دعوة البوت".</p></div></div>
+      <div class="tc rv" data-d="2"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-lock"/></svg></i><h3>فيه حماية من التخريب؟</h3><p>أكيد، حماية ذكية بحدود قابلة للتخصيص وقائمة بيضاء وسجلات.</p></div></div>
+      <div class="tc rv" data-d="1"><div class="tc-in"><i class="e"><svg class="ic"><use href="#i-coins"/></svg></i><h3>هل البوت مجاني؟</h3><p>معظم الميزات مجانية، وفي نسخة OPS Premium بميزات إضافية.</p></div></div>
     </div>
   </section>
+    <section class="cta rv">
+    <h2>جاهز تبدأ؟</h2>
+    <p>سجّل دخول بحساب ديسكورد، وإذا البوت موجود بسيرفر أنت مالكه أو أدمن فيه، بتنفتح لك لوحة التحكم مباشرة.</p>
+    <a class="dcbtn" id="dcBtn" href="/login"><svg class="ic"><use href="#i-user"/></svg><span id="dcT">تسجيل الدخول بواسطة ديسكورد</span></a>
+  </section>
+  <script>
+  fetch('/api/config').then(function (r) { return r.json(); }).then(function (c) {
+    if (c.loggedIn) {
+      document.getElementById('dcBtn').href = '/dashboard';
+      document.getElementById('dcT').textContent = 'فتح لوحة التحكم';
+    }
+  }).catch(function () {});
+  </script>
   <script>
   (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="2-OQa7Y4SpHBj5SjNjK-F";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
   </script>
@@ -22464,7 +22477,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
   <script>
   (function () {
     var cards = document.querySelectorAll('.rv');
-    v    var q = [], busy = false;
+    var q = [], busy = false;
     function pump() {
       if (busy) return;
       busy = true;
@@ -22720,11 +22733,7 @@ const GAMES_HTML = `<!doctype html>
       <p>هذه الصفحة قيد التجهيز 🚧، رح يظهر هون كل تاريخ نشاطك وإنجازاتك بالألعاب.</p>
     </section>
   </main>
-    <section class="cta rv">
-    <h2>جاهز تبدأ؟</h2>
-    <p>سجّل دخول بحساب ديسكورد، وإذا البوت موجود بسيرفر أنت مالكه أو أدمن فيه، بتنفتح لك لوحة التحكم مباشرة.</p>
-    <a class="dcbtn" id="dcBtn" href="/login"><svg class="ic"><use href="#i-user"/></svg><span id="dcT">تسجيل الدخول بواسطة ديسكورد</span></a>
-  </section>
+
   <script>
   fetch('/api/config').then(function (r) { return r.json(); }).then(function (c) {
     if (c.loggedIn) {
@@ -22980,7 +22989,7 @@ const GAMES_HTML = `<!doctype html>
 
       showView();
     }).catch(function () {});
-  </script> ِ}
+  </script>
 </body>
 </html>`;
 const DASH_HTML = `<!doctype html>
