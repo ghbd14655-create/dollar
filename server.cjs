@@ -21643,6 +21643,56 @@ body::after {
 .xcard { border: 1px solid #2a2a2e; border-radius: 22px; padding: 26px; }
 .xcard h3 { margin-bottom: 8px; }
 .xcard p { color: #a1a1aa; line-height: 1.9; }
+/* ===== استكشاف: نسخة احترافية ===== */
+.explore { display: block !important; max-width: 1200px; margin: 0 auto; padding: 90px clamp(16px, 5vw, 60px) 120px; }
+.xhead { text-align: center; display: grid; gap: 14px; justify-items: center; margin-bottom: 56px; }
+.xtag { padding: 8px 20px; border-radius: 20px; border: 1px solid #3a3a42; background: rgba(0,0,0,.6); font-weight: 800; font-size: .8rem; letter-spacing: 2px; direction: ltr; }
+.xhead h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.4; }
+.xhead h2 em { font-style: normal; background: linear-gradient(90deg, #fff, #71717a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.xhead p { color: #a1a1aa; max-width: 560px; line-height: 2; }
+
+.xhero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px; }
+.xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+
+.xcard {
+  position: relative; overflow: hidden; display: grid; gap: 10px; align-content: start;
+  padding: 26px; border-radius: 24px; background: rgba(10,10,13,.78); backdrop-filter: blur(8px);
+  border: 1px solid #25262d; cursor: pointer; transform-style: preserve-3d; will-change: transform;
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.1), border-color .3s, box-shadow .3s;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.xcard.big { padding: 34px; min-height: 270px; }
+.xcard.big h3 { font-size: 1.55rem; }
+.xcard::before { /* لمعة تتبع الماوس */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), transparent 60%);
+}
+.xcard::after { /* الرقم الكبير بالخلفية */
+  content: attr(data-n); position: absolute; bottom: -18px; inset-inline-end: 12px;
+  font: 800 6rem/1 Cairo, sans-serif; color: rgba(255,255,255,.045); pointer-events: none; direction: ltr;
+}
+.xcard:hover { border-color: rgba(255,255,255,.45); box-shadow: 0 22px 50px rgba(0,0,0,.6); }
+.xcard:hover::before { opacity: 1; }
+.xic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 1.7rem; background: #17181b; border: 1px solid #2a2b33; transition: transform .35s; }
+.xcard:hover .xic { transform: translateZ(40px) scale(1.12) rotate(-6deg); }
+.xcard h3, .xcard p, .xtags { position: relative; z-index: 1; }
+.xtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.xtags i { font-style: normal; font-size: .75rem; font-weight: 800; padding: 4px 12px; border-radius: 10px; background: #17181d; border: 1px solid #2a2b33; color: #c9ccd6; }
+
+/* تأثير الكبسة: انحناء واضح */
+.xcard.press { transition: transform .12s ease; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.94) !important; }
+
+/* ظهور تدريجي مع السكرول */
+.rv { opacity: 0; transform: translateY(48px) scale(.96); filter: blur(6px);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2,.9,.3,1), filter .8s ease; transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+
+.xcta { margin-top: 70px; text-align: center; display: grid; gap: 14px; justify-items: center; padding: 50px 20px; border-radius: 30px; border: 1px solid #2a2b33; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.1), rgba(8,8,10,.8) 70%); }
+.xcta h3 { font-size: 2rem; }
+.xcta p { color: #a1a1aa; }
+
+@media (hover: none) { .xcard:hover { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; transition: none; } .xcard { transition: none; } }
 .setgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .setcard { display: grid; gap: 16px; padding: 20px; border-radius: 20px; background: rgba(8,8,10,.72); border: 1px solid #1b1c23; color: #fff; font: inherit; cursor: pointer; text-align: start; }
 .setcard:hover:not(:disabled) { border-color: #fff; }
@@ -22269,9 +22319,47 @@ try{var l=localStorage.getItem('opsLang')||'ar';document.documentElement.lang=l;
   </section>
 
   <section id="explore" class="explore">
-    <div class="xcard"><h3>حماية ذكية</h3><p>حماية تلقائية ضد التخريب والريد مع حدود قابلة للتخصيص.</p></div>
-    <div class="xcard"><h3>أوامر ولوقات</h3><p>أوامر إدارية كاملة وسجلات مفصلة لكل حدث بالسيرفر.</p></div>
-    <div class="xcard"><h3>تذاكر وترحيب</h3><p>نظام تذاكر، ترحيب بصور، رتب تلقائية، ومستويات.</p></div>
+    <div class="xhead rv">
+      <span class="xtag">EXPLORE · الميزات</span>
+      <h2>كل اللي تحتاجه لسيرفرك <em>بمكان واحد</em></h2>
+      <p>أنظمة متكاملة تشتغل مع بعض، وتنضبط كلها من لوحة تحكم وحدة.</p>
+    </div>
+
+    <div class="xhero">
+      <article class="xcard big tilt rv" data-n="01">
+        <span class="xic">🛡️</span>
+        <h3>حماية ذكية ضد التخريب</h3>
+        <p>Anti-Nuke تراقب الباند والطرد والرومات والرتب، وإذا تجاوز أحد الحد خلال 60 ثانية البوت يعاقبه تلقائياً ويرسل تقرير فوري.</p>
+        <div class="xtags"><i>Anti-Nuke</i><i>Whitelist</i><i>حدود الأوامر</i></div>
+      </article>
+      <article class="xcard big tilt rv" data-n="02">
+        <span class="xic">🎫</span>
+        <h3>نظام تذاكر احترافي</h3>
+        <p>3 لوحات تذاكر، استلام، تقييم، سجل كامل بصفحة مشاهدة، واختصارات كتابية، ومساعد ذكاء اصطناعي.</p>
+        <div class="xtags"><i>Transcripts</i><i>Rating</i><i>AI</i></div>
+      </article>
+    </div>
+
+    <div class="xgrid">
+      <article class="xcard tilt rv" data-n="03"><span class="xic">📜</span><h3>لوقات مفصلة</h3><p>سجل لكل حدث بالسيرفر مع منفذ الإجراء من Audit Log.</p></article>
+      <article class="xcard tilt rv" data-n="04"><span class="xic">👋</span><h3>ترحيب بالصور</h3><p>صورة ترحيب مصممة بالسحب والتحجيم مع متغيرات للداعي.</p></article>
+      <article class="xcard tilt rv" data-n="05"><span class="xic">🏆</span><h3>مستويات ومكافآت</h3><p>XP كتابي وصوتي ورتب تنعطى تلقائياً عند بلوغ مستوى.</p></article>
+      <article class="xcard tilt rv" data-n="06"><span class="xic">🪙</span><h3>اقتصاد OPS Coin</h3><p>رصيد، مكافأة يومية، تحويل بكود تحقق، وتوب الأغنياء.</p></article>
+      <article class="xcard tilt rv" data-n="07"><span class="xic">🎙️</span><h3>رومات مؤقتة</h3><p>غرفة صوتية خاصة لكل عضو مع لوحة تحكم بالأزرار.</p></article>
+      <article class="xcard tilt rv" data-n="08"><span class="xic">🎮</span><h3>رومات الألعاب</h3><p>اختيار اللعبة وعدد المقاعد تلقائياً بعد الانضمام.</p></article>
+      <article class="xcard tilt rv" data-n="09"><span class="xic">🎵</span><h3>نغم الموسيقى</h3><p>تشغيل الأغاني بالروابط مع لوحة تحكم كاملة.</p></article>
+      <article class="xcard tilt rv" data-n="10"><span class="xic">📝</span><h3>نظام التقديم</h3><p>نماذج أسئلة بقبول ورفض ورتب ورسائل تلقائية.</p></article>
+      <article class="xcard tilt rv" data-n="11"><span class="xic">🧩</span><h3>إيمبد ومكونات V2</h3><p>صمم رسائلك بأزرار وقوائم ومعارض صور.</p></article>
+      <article class="xcard tilt rv" data-n="12"><span class="xic">⚡</span><h3>رد وتفاعل تلقائي</h3><p>ردود بالكلمات المفتاحية وإيموجيات وخطوط فاصلة.</p></article>
+      <article class="xcard tilt rv" data-n="13"><span class="xic">🪶</span><h3>الزاجل</h3><p>رسائل بهوية مخفية مع زر إبلاغ للإدارة.</p></article>
+      <article class="xcard tilt rv" data-n="14"><span class="xic">👥</span><h3>إدارة الطاقم</h3><p>رادار، إجازات، مناوبات، موافقات، ومهام الفريق.</p></article>
+    </div>
+
+    <div class="xcta rv">
+      <h3>جاهز تبدأ؟</h3>
+      <p>سجل دخول بحساب ديسكورد واختر سيرفرك.</p>
+      <a class="hbtn solid" href="/login"><span class="bt">ابدأ الآن</span></a>
+    </div>
   </section>
     <section class="explore" style="display:block">
     <h2>أسئلة شائعة</h2>
@@ -22316,6 +22404,9 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
   }).catch(function () {});
 })();
 </script>
+  <script src="/app.js"></script>
+    <script src="/ops-ui.js"></script>
+</body>
   <script src="/app.js"></script>
     <script src="/ops-ui.js"></script>
 </body>
