@@ -635,6 +635,7 @@ app.post('/verify', (req, res) => {
 // الحارس: صفحات الموقع (HTML) فقط
 const HV_PAGES = new Set(['/', '/dashboard', '/games', '/login', '/soon']);
 app.use((req, res, next) => {
+    if (db.humanCheck === false) return next();   // التحقق مطفي من الداشبورد
   if (req.method !== 'GET' || !HV_PAGES.has(req.path)) return next();
   if (hvCookie(req) || req.session.user) return next();
   if (HV_BOT_UA.test(req.headers['user-agent'] || '')) return next();   // محركات البحث وروابط ديسكورد
@@ -1109,7 +1110,13 @@ app.get('/api/me', auth, (req, res) => {
     isOwner: OWNER_IDS.includes(req.session.user.id),
   });
 });
-
+app.put('/api/human-check', auth, (req, res) => {
+  if (!OWNER_IDS.includes(req.session.user.id)) return res.status(403).json({ error: 'forbidden' });
+  db.humanCheck = (req.body || {}).enabled === true;
+  dirty = true;
+  save();
+  res.json({ ok: true });
+});
 app.get('/api/overview', auth, (req, res) => {
   const uid = req.session.user.id;
   const s = userStats(uid);
@@ -1131,6 +1138,7 @@ app.get('/api/overview', auth, (req, res) => {
     points: { total: s.w.total + s.v.total + s.b, today: s.w.day + s.v.day },
     written: s.w,
     voice: s.v,
+        humanCheck: OWNER_IDS.includes(uid) ? db.humanCheck !== false : null,
     owner,
   });
 });
@@ -12227,6 +12235,22 @@ for (const kid of kids.flat(Infinity)) {
         el('h1', { class: 'greet' }, 'مرحباً، ', el('span', { class: 'gold' }, me.name), ' 👋'),
         el('p', { class: 'lead' }, 'لوحة التحكم الخاصة بك. تابع نشاطك وتأثيرك في جميع المجتمعات.'),
         statusPill(),
+                typeof d.humanCheck === 'boolean'
+          ? el('section', { class: 'panelc' },
+              el('div', { class: 'trow' },
+                el('div', {},
+                  el('h2', {}, '🛡️ تحقق "أنا لست روبوت"'),
+                  el('small', { class: 'muted' }, 'خاص بالمالك: إذا فعّلته بيطلع للزوار الجداد')),
+                toggle(d.humanCheck, async (v) => {
+                  try {
+                    await apiSend('PUT', '/api/human-check', { enabled: v });
+                    successBox(v ? 'تم تفعيل التحقق ✅' : 'تم تعطيل التحقق ✅');
+                  } catch (e) {
+                    successBox('ما انحفظ، حاول مرة ثانية');
+                  }
+                  fill().catch(() => {});
+                })))
+          : null,
         botNotice(),
         me.bot.online && guilds.length === 0
           ? el('div', { class: 'notice show' }, 'لا يوجد سيرفر مشترك بينك وبين البوت. ', el('a', { href: me.inviteUrl, target: '_blank', rel: 'noopener' }, 'أضف البوت لسيرفرك'))
